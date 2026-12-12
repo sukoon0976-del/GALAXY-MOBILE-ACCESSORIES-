@@ -1,0 +1,19 @@
+GALAXY MOBIL & ACCESSORIES — Android APK cloud build
+
+यह ZIP Android APK बनाने के लिए GitHub Actions build setup सहित है। इस वातावरण में APK compile नहीं हुआ है।
+
+मोबाइल से APK बनाने के चरण:
+1. ZIP को extract करें।
+2. GitHub पर नया public या private repository बनाएं।
+3. इस folder की सभी files और folders repository में upload करें (ZIP को सीधे repository में रखने से build नहीं चलेगा)।
+4. Repository में Actions tab खोलें।
+5. यदि GitHub workflow अनुमति मांगे तो उसे enable करें।
+6. Build Android APK workflow को Run workflow से चलाएं, या main branch में files push करें।
+7. सफल run के Artifacts भाग से galaxy-mobil-accessories-debug-apk डाउनलोड करें।
+8. ZIP खोलकर app-debug.apk फोन में install करें।
+
+नोट:
+- यह debug APK है, Play Store release-signed APK नहीं।
+- ऐप में sample/demo products हैं; असली स्टॉक/कीमतें डालें।
+- UPI payment अपने आप verify नहीं होता; बैंक ऐप में भुगतान जांचें।
+- ऐप में अभी online shared inventory/admin backend नहीं है।
