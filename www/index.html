@@ -1,1 +1,85 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GALAXY MOBIL & ACCESSORIES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f5f9;color:#172033}
+header{background:#101b38;color:white;padding:25px 12px;text-align:center}
+header h2{margin:0;font-size:22px}
+header p{color:#dce5ff}
+.search{padding:15px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+h3{margin:15px}
+.categories{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.category{background:white;padding:22px 8px;text-align:center;border-radius:12px;font-weight:bold;box-shadow:0 2px 8px #ddd}
+.category span{display:block;font-size:30px;margin-bottom:10px}
+.section{background:white;margin:16px 14px;padding:17px;border-radius:12px}
+button{border:0;background:#14264e;color:white;padding:13px 16px;border-radius:9px;font-size:15px}
+.green{background:#168b48}
+footer{text-align:center;padding:20px;color:#64708a}
+</style>
+</head>
+<body>
+<header>
+<h2>GALAXY MOBIL & ACCESSORIES</h2>
+<p>New Mobiles | Used Phones | Accessories</p>
+</header>
+
+<div class="search">
+<input id="search" placeholder="मोबाइल या एक्सेसरीज खोजें..." oninput="filterItems()">
+</div>
+
+<h3>हमारी कैटेगरी</h3>
+<div class="categories">
+<div class="category" onclick="showCategory('New Mobiles')"><span>📱</span>New Mobiles</div>
+<div class="category" onclick="showCategory('Second Hand Phones')"><span>📲</span>Second Hand Phones</div>
+<div class="category" onclick="showCategory('Refurbished Phones')"><span>🔄</span>Refurbished Phones</div>
+<div class="category" onclick="showCategory('Accessories')"><span>🎧</span>Accessories</div>
+</div>
+
+<div class="section" id="products">
+<h3>हमारी दुकान</h3>
+<p>अपना पसंदीदा मोबाइल या एक्सेसरी चुनें। कीमत और उपलब्धता WhatsApp पर पूछें।</p>
+<p>📍 Morbi | All India Delivery Available</p>
+</div>
+
+<div class="section">
+<h3>💳 Payment Options</h3>
+<p>Cash on Delivery (COD)</p>
+<p>UPI: 9725915958@ybl</p>
+<button onclick="copyUPI()">Copy UPI ID</button>
+</div>
+
+<div class="section">
+<h3>📞 हमसे संपर्क करें</h3>
+<p>WhatsApp: +91 97259 15958</p>
+<button class="green" onclick="orderWhatsApp()">WhatsApp पर ऑर्डर करें</button>
+</div>
+
+<footer>© GALAXY MOBIL & ACCESSORIES</footer>
+
+<script>
+function showCategory(name){
+document.getElementById('products').innerHTML=
+'<h3>'+name+'</h3><p>इस कैटेगरी के प्रोडक्ट और कीमत जानने के लिए WhatsApp पर संपर्क करें।</p><button class="green" onclick="orderWhatsApp()">WhatsApp पर पूछें</button>';
+}
+function filterItems(){
+let value=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.category').forEach(item=>{
+item.style.display=item.innerText.toLowerCase().includes(value)?'block':'none';
+});
+}
+function copyUPI(){
+navigator.clipboard.writeText('9725915958@ybl').then(()=>alert('UPI ID copied')).catch(()=>alert('UPI ID: 9725915958@ybl'));
+}
+function orderWhatsApp(){
+let msg=encodeURIComponent('Hello GALAXY MOBIL & ACCESSORIES, mujhe products ki details aur price chahiye.');
+window.location.href='https://wa.me/919725915958?text='+msg;
+}
+</script>
+</body>
+</html>
