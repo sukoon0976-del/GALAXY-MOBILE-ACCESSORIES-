@@ -1,158 +1,175 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101a32">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>GALAXY MOBIL & ACCESSORIES</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
-header{background:linear-gradient(120deg,#101a32,#2563eb);color:white;padding:20px}
-main{max-width:900px;margin:auto;padding:16px}
-.brand{font-size:25px;font-weight:bold}
-.sub{letter-spacing:2px;font-size:11px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-button{border:0;border-radius:10px;padding:11px 14px;background:#2563eb;color:white;font-weight:bold;margin:3px;cursor:pointer}
-input,textarea,select{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:10px;margin:8px 0;font-size:15px}
-.tabs{display:flex;gap:8px;overflow:auto;margin:12px 0}
-.tab{white-space:nowrap;background:white;color:#172033;border:1px solid #ccd3df}
-.tab.active{background:#2563eb;color:white}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:white;border-radius:14px;overflow:hidden;padding:12px;box-shadow:0 2px 8px #0001}
-.pic{height:130px;background:#e8eefb;display:grid;place-items:center;font-size:42px;overflow:hidden;border-radius:10px}
-.pic img{width:100%;height:100%;object-fit:contain}
-.price{font-weight:bold;color:#1746ad;font-size:18px}
-.muted{color:#667085;font-size:12px}
-.overlay{display:none;position:fixed;inset:0;background:#0009;align-items:end;justify-content:center;z-index:5}
-.panel{background:white;padding:20px;border-radius:18px 18px 0 0;width:100%;max-width:600px;max-height:90vh;overflow:auto}
-.line{padding:12px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:8px}
-.adminBox{background:white;padding:14px;border-radius:14px;margin:15px 0}
-.danger{background:#dc2626}
-.green{background:#168b48}
-.qty{display:flex;align-items:center;gap:5px}
-.qty button{min-width:34px;padding:8px;margin:0}
-.cartPic{width:68px;height:68px;background:#e8eefb;border-radius:10px;overflow:hidden;flex-shrink:0;display:grid;place-items:center}
+body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#292936;padding-bottom:75px}
+button{border:0;cursor:pointer;font-weight:bold}
+.top{display:flex;align-items:center;gap:12px;padding:13px}
+.logo{width:43px;height:43px;border-radius:50%;background:#142b59;color:#fff;display:grid;place-items:center;font-size:23px}
+.brand{flex:1}
+.brand b{color:#a32c80;font-size:19px}
+.brand small{display:block;font-size:10px;letter-spacing:1px}
+.actions{display:flex;gap:14px}
+.actions button{background:white;font-size:25px}
+.search{display:flex;align-items:center;border:1px solid #ccc;border-radius:14px;margin:8px 14px;padding:0 12px;height:48px;gap:8px}
+.search input{border:0;outline:0;flex:1;min-width:0;font-size:15px}
+.location{background:#f4f6fc;padding:14px;font-weight:bold;color:#41465a}
+.heading{font-size:18px;font-weight:bold;padding:15px 14px 9px}
+.categories{display:flex;gap:11px;overflow-x:auto;padding:5px 14px 12px}
+.cat{min-width:92px;background:#f5eff8;border-radius:13px;padding:10px 5px;text-align:center;font-size:12px}
+.cat .emoji{font-size:35px;height:48px}
+.cat.active{border:2px solid #a32c80;background:#fff0fa}
+.banner{margin:12px 14px;border-radius:15px;background:linear-gradient(120deg,#172d5c,#a32c80);color:white;padding:22px 17px}
+.banner h2{margin:0 0 8px;font-size:22px}
+.banner p{font-size:13px}
+.banner button{background:white;color:#a32c80;padding:10px 17px;border-radius:20px}
+.quick{display:flex;gap:10px;overflow-x:auto;padding:4px 14px 12px}
+.quick div{min-width:80px;text-align:center;font-size:12px}
+.quick span{display:grid;place-items:center;background:#f4f2fa;border-radius:12px;height:65px;font-size:28px;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 10px}
+.card{border:1px solid #eee;border-radius:11px;overflow:hidden;min-width:0;background:white}
+.productImage{height:170px;background:#f6f6f8;position:relative;display:grid;place-items:center;overflow:hidden}
+.productImage img{width:100%;height:100%;object-fit:contain}
+.heart{position:absolute;right:7px;top:7px;background:#fff;border-radius:50%;width:32px;height:32px;font-size:19px;color:#a32c80}
+.productInfo{padding:10px}
+.productInfo h3{font-size:14px;font-weight:normal;margin:0 0 7px;min-height:32px}
+.price{font-size:18px;font-weight:bold;color:#172d5c}
+.delivery{font-size:11px;color:#777;margin-top:7px}
+.add{width:100%;background:#a32c80;color:white;padding:10px;border-radius:8px;margin-top:9px}
+.muted{font-size:12px;color:#777}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:68px;background:white;border-top:1px solid #eee;display:flex;justify-content:space-around;z-index:4}
+.bottom button{background:white;color:#666;flex:1;font-size:11px}
+.bottom span{display:block;font-size:22px;margin-bottom:4px}
+.bottom button.active{color:#a32c80}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:8;align-items:flex-end;justify-content:center}
+.panel{background:white;width:100%;max-width:600px;max-height:90vh;overflow:auto;padding:18px;border-radius:20px 20px 0 0}
+.panel input,.panel textarea,.panel select{width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;margin:7px 0;font-size:15px}
+.panel button{padding:10px 13px;border-radius:8px;background:#a32c80;color:white;margin:3px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:12px 0}
+.cartPic{width:65px;height:65px;background:#f4f4f4;border-radius:9px;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
 .cartPic img{width:100%;height:100%;object-fit:contain}
-.cartProduct{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
-.cartInfo{min-width:0}
-.totalBox{background:#eef3ff;padding:14px;border-radius:12px;margin-top:15px}
-footer{text-align:center;padding:20px;color:#667085}
-@media(min-width:650px){
-.grid{grid-template-columns:repeat(3,1fr)}
-.overlay{align-items:center}
-.panel{border-radius:18px}
-}
+.cartProduct{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{padding:7px 11px}
+.totalBox{background:#f0f3fc;padding:14px;border-radius:10px;margin-top:12px}
+.green{background:#168b48!important}
+.danger{background:#dc2626!important}
+.adminBox{padding:15px;background:#f4f5fa;border-radius:12px;margin:15px 0}
+.adminBox input,.adminBox textarea,.adminBox select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+footer{text-align:center;padding:20px;color:#777}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.overlay{align-items:center}.panel{border-radius:18px}}
 </style>
 </head>
 
 <body>
 
-<header>
 <div class="top">
-<div>
-<div class="brand">✦ GALAXY</div>
-<div class="sub">MOBIL & ACCESSORIES</div>
+ <div class="logo">✦</div>
+ <div class="brand">
+  <b>GALAXY</b>
+  <small>MOBIL & ACCESSORIES</small>
+ </div>
+ <div class="actions">
+  <button onclick="wishlistView()">♡</button>
+  <button onclick="cartView()">🛒<sup id="count">0</sup></button>
+ </div>
 </div>
-<button onclick="cartView()">🛒 Cart <span id="count">0</span></button>
+
+<div class="search">
+ <span>🔍</span>
+ <input id="q" placeholder="Search by mobile or product name..." oninput="draw()">
+ <span>🎤</span>
 </div>
-<h2>Welcome to our store</h2>
-<div>New Mobiles · Second Hand · Old Mobiles · Refurbished · Accessories</div>
-</header>
 
-<main>
+<div class="location">📍 Delivering to Morbi - 363641　›</div>
 
-<input id="q" placeholder="Search products..." oninput="draw()">
+<div class="heading">Shop by Category</div>
+<div class="categories" id="categories"></div>
 
-<div class="tabs" id="tabs"></div>
+<div class="heading">Explore More</div>
+<div class="quick">
+ <div><span>📱</span>Mobiles</div>
+ <div><span>🎧</span>Earphones</div>
+ <div><span>🔌</span>Chargers</div>
+ <div><span>⌚</span>Smart Watch</div>
+ <div><span>📱</span>Mobile Covers</div>
+ <div><span>🔋</span>Power Bank</div>
+</div>
 
-<h3 id="heading">All Products</h3>
-<div id="status" class="muted">Loading products...</div>
+<div class="banner">
+ <h2>✦ GALAXY MEGA SALE</h2>
+ <p>Mobiles & Accessories at great prices!</p>
+ <button onclick="selectCategory('All')">Shop Now →</button>
+</div>
+
+<div class="heading" id="heading">Recommended For You</div>
+<div id="status" class="muted" style="padding:5px 14px">Loading products...</div>
 <div class="grid" id="items"></div>
 
-<p class="muted">
-Morbi, Gujarat · All India Delivery Available<br>
-WhatsApp: +91 9725915958<br>
-UPI: 9725915958@ybl
-</p>
+<div style="padding:15px">
+ <p class="muted">Morbi, Gujarat · All India Delivery Available</p>
+ <p class="muted">WhatsApp: +91 9725915958</p>
+ <button onclick="adminLogin()" style="background:#172d5c;color:white;padding:12px;border-radius:9px">🔐 Admin Login</button>
+ <div id="adminArea"></div>
+</div>
 
-<button onclick="adminLogin()">Admin Login</button>
-<div id="adminArea"></div>
-
-</main>
+<div class="bottom">
+ <button class="active" onclick="nav('Home',this)"><span>⌂</span>Home</button>
+ <button onclick="nav('Categories',this)"><span>▦</span>Categories</button>
+ <button onclick="nav('Offers',this)"><span>🏷️</span>Offers</button>
+ <button onclick="cartView()"><span>🛒</span>Cart</button>
+ <button onclick="nav('My Orders',this)"><span>▣</span>My Orders</button>
+</div>
 
 <footer>© GALAXY MOBIL & ACCESSORIES</footer>
 
 <div class="overlay" id="modal" onclick="if(event.target===this)closeModal()">
-<div class="panel">
-<button style="float:right" onclick="closeModal()">Close ✕</button>
-<div id="content"></div>
-</div>
+ <div class="panel">
+  <button onclick="closeModal()" style="float:right">✕ Close</button>
+  <div id="content"></div>
+ </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-
 const SUPABASE_URL='https://hcqullutulkcztegyqsb.supabase.co';
 const SUPABASE_KEY='sb_publishable_jvr-UMg0nCQaN90o7cPbNQ_x9XJZCOX';
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const WA='919725915958';
 const UPI='9725915958@ybl';
 
-const cats=[
-'All',
-'New Mobiles',
-'Second Hand',
-'Old Mobiles',
-'Refurbished',
-'Accessories'
-];
+const cats=['All','New Mobiles','Second Hand','Old Mobiles','Refurbished','Accessories'];
+const icons=['🛍️','📱','📲','☎️','♻️','🎧'];
 
-let cat='All';
-let ps=[];
-let cart={};
+let cat='All',ps=[],cart={},wishlist=[];
+let currentUser=null,isAdmin=false;
 
-try{
- cart=JSON.parse(localStorage.getItem('galaxy_cart')||'{}');
- if(!cart || typeof cart!=='object' || Array.isArray(cart))cart={};
-}catch(e){cart={};}
-
-let currentUser=null;
-let isAdmin=false;
+try{cart=JSON.parse(localStorage.getItem('galaxy_cart')||'{}');}catch(e){cart={};}
+try{wishlist=JSON.parse(localStorage.getItem('galaxy_wishlist')||'[]');}catch(e){wishlist=[];}
 
 const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
-
-function saveCart(){
- localStorage.setItem('galaxy_cart',JSON.stringify(cart));
-}
-
-function cartCount(){
- return Object.values(cart).reduce((a,b)=>a+Number(b||0),0);
-}
-
-function updateCount(){
- document.getElementById('count').textContent=cartCount();
-}
+function saveCart(){localStorage.setItem('galaxy_cart',JSON.stringify(cart));}
+function saveWishlist(){localStorage.setItem('galaxy_wishlist',JSON.stringify(wishlist));}
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+Number(b||0),0);}
+function updateCount(){document.getElementById('count').textContent=cartCount();}
 
 function draw(){
 
- document.getElementById('tabs').innerHTML=cats.map(c=>
- `<button class="tab ${c===cat?'active':''}"
- onclick="selectCategory(${JSON.stringify(c)})">${c==='All'?'All Products':c}</button>`
- ).join('');
+ document.getElementById('categories').innerHTML=cats.map((c,i)=>`
+ <div class="cat ${c===cat?'active':''}" onclick="selectCategory(${JSON.stringify(c)})">
+ <div class="emoji">${icons[i]}</div>${c==='All'?'All Products':esc(c)}
+ </div>`).join('');
 
  let q=document.getElementById('q').value.toLowerCase();
 
@@ -161,203 +178,176 @@ function draw(){
  (p.n+' '+p.d).toLowerCase().includes(q)
  );
 
- document.getElementById('heading').textContent=
- cat==='All'?'All Products':cat;
+ document.getElementById('heading').textContent=cat==='All'?'Recommended For You':cat;
 
- document.getElementById('items').innerHTML=a.map(p=>
- `<div class="card">
-
- <div class="pic">
- ${p.image_url
- ?`<img src="${esc(p.image_url)}" alt="">`
- :'📱'}
- </div>
-
- <h3>${esc(p.n)}</h3>
- <p class="muted">${esc(p.d)}</p>
- <div class="price">${money(p.p)}</div>
-
- <button onclick="add('${esc(p.id)}')">Add to Cart</button>
-
- ${isAdmin
- ?`<button class="danger" onclick="deleteProduct('${esc(p.id)}')">Delete</button>`
- :''}
-
- </div>`
- ).join('')||'<p>No products available</p>';
+ document.getElementById('items').innerHTML=a.map(p=>`
+ <div class="card">
+  <div class="productImage" onclick="productView('${esc(p.id)}')">
+   ${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:'📱'}
+   <button class="heart" onclick="event.stopPropagation();toggleWish('${esc(p.id)}')">${wishlist.includes(String(p.id))?'♥':'♡'}</button>
+  </div>
+  <div class="productInfo">
+   <h3 onclick="productView('${esc(p.id)}')">${esc(p.n)}</h3>
+   <div class="price">${money(p.p)}</div>
+   <div class="delivery">Free delivery available</div>
+   <button class="add" onclick="add('${esc(p.id)}')">Add to Cart</button>
+   ${isAdmin?`<button class="danger" onclick="deleteProduct('${esc(p.id)}')">Delete</button>`:''}
+  </div>
+ </div>`).join('')||'<p style="padding:15px">No products available.</p>';
 
  updateCount();
 }
 
-function selectCategory(c){
- cat=c;
- draw();
+function selectCategory(c){cat=c;draw();window.scrollTo({top:0,behavior:'smooth'});}
+
+function nav(name,el){
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+ el.classList.add('active');
+
+ if(name==='Categories'){
+ document.getElementById('categories').scrollIntoView({behavior:'smooth'});
+ }else if(name==='Offers'){
+ cat='All';draw();
+ document.getElementById('heading').textContent='Galaxy Offers';
+ document.querySelector('.banner').scrollIntoView({behavior:'smooth'});
+ }else if(name==='My Orders'){
+ show('<h2>My Orders</h2><p>Order history will be available after customer login setup.</p>');
+ }else{
+ cat='All';draw();window.scrollTo({top:0,behavior:'smooth'});
+ }
 }
 
 async function loadProducts(){
-
  document.getElementById('status').textContent='Loading products...';
 
- const {data,error}=await db.from('products')
- .select('*').order('created_at',{ascending:false});
+ const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
 
  if(error){
- document.getElementById('status').textContent=
- 'Products load nahi hue. Internet aur Supabase settings check karein.';
+ document.getElementById('status').textContent='Products load nahi hue. Internet aur Supabase settings check karein.';
  return;
  }
 
  ps=(data||[]).map(p=>({
- id:p.id,
- n:p.name,
- c:p.category,
- p:Number(p.price),
- d:p.description||'',
- image_url:p.image_url||''
+ id:p.id,n:p.name,c:p.category,p:Number(p.price),
+ d:p.description||'',image_url:p.image_url||''
  }));
 
- document.getElementById('status').textContent=
- ps.length?'':'Abhi koi product nahi hai.';
-
+ document.getElementById('status').textContent=ps.length?'':'Abhi koi product nahi hai.';
  draw();
-}
-
-function add(id){
- cart[id]=(Number(cart[id])||0)+1;
- saveCart();
- draw();
-}
-
-function changeQty(id,change){
-
- let next=(Number(cart[id])||0)+change;
-
- if(next<=0){
- delete cart[id];
- }else{
- cart[id]=next;
- }
-
- saveCart();
- draw();
- cartView();
 }
 
 function show(s){
  document.getElementById('content').innerHTML=s;
  document.getElementById('modal').style.display='flex';
 }
+function closeModal(){document.getElementById('modal').style.display='none';}
 
-function closeModal(){
- document.getElementById('modal').style.display='none';
+function productView(id){
+ let p=ps.find(x=>String(x.id)===String(id));
+ if(!p)return;
+
+ show(`
+ <div style="text-align:center">
+ ${p.image_url?`<img src="${esc(p.image_url)}" style="width:100%;max-height:300px;object-fit:contain">`:'<div style="font-size:90px">📱</div>'}
+ </div>
+ <h2>${esc(p.n)}</h2>
+ <div class="price">${money(p.p)}</div>
+ <p>${esc(p.d)}</p>
+ <p class="muted">${esc(p.c)}</p>
+ <button style="width:100%" onclick="add('${esc(p.id)}');closeModal()">Add to Cart</button>
+ <button style="width:100%;background:#168b48" onclick="toggleWish('${esc(p.id)}')">♡ Add to Wishlist</button>
+ `);
+}
+
+function add(id){
+ cart[id]=(Number(cart[id])||0)+1;
+ saveCart();draw();
+}
+
+function changeQty(id,change){
+ let next=(Number(cart[id])||0)+change;
+ if(next<=0)delete cart[id];else cart[id]=next;
+ saveCart();draw();cartView();
+}
+
+function toggleWish(id){
+ id=String(id);
+ wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
+ saveWishlist();draw();
+}
+
+function wishlistView(){
+ let rows=wishlist.map(id=>ps.find(p=>String(p.id)===id)).filter(Boolean);
+ show('<h2>♡ My Wishlist</h2>'+
+ (rows.length?rows.map(p=>`
+ <div class="line">
+ <b>${esc(p.n)}</b><span>${money(p.p)}</span>
+ <button onclick="add('${esc(p.id)}')">Add</button>
+ </div>`).join(''):'<p>Your wishlist is empty.</p>'));
 }
 
 function cartView(){
-
  let rows=Object.entries(cart).map(([id,n])=>({
- p:ps.find(x=>String(x.id)===String(id)),
- id,
- n:Number(n)
+ p:ps.find(x=>String(x.id)===String(id)),id,n:Number(n)
  })).filter(x=>x.p&&x.n>0);
 
  let total=rows.reduce((a,x)=>a+x.p.p*x.n,0);
-
  let html='<h2>🛒 My Shopping Cart</h2>';
 
  if(!rows.length){
- html+='<div style="text-align:center;padding:30px">🛒<h3>Your Cart is Empty</h3><p class="muted">Please add some products.</p></div>';
+ html+='<div style="text-align:center;padding:30px">🛒<h3>Your Cart is Empty</h3></div>';
  }else{
-
  html+=rows.map(x=>`
- <div class="line" style="align-items:center">
-
+ <div class="line">
  <div class="cartProduct">
-
- <div class="cartPic">
- ${x.p.image_url
- ?`<img src="${esc(x.p.image_url)}" alt="">`
- :'📱'}
+ <div class="cartPic">${x.p.image_url?`<img src="${esc(x.p.image_url)}">`:'📱'}</div>
+ <div><b>${esc(x.p.n)}</b><div class="price">${money(x.p.p)}</div><small>${money(x.p.p*x.n)}</small></div>
  </div>
-
- <div class="cartInfo">
- <b>${esc(x.p.n)}</b>
- <div class="price">${money(x.p.p)}</div>
- <div class="muted">Subtotal: ${money(x.p.p*x.n)}</div>
- </div>
-
- </div>
-
  <div class="qty">
  <button class="danger" onclick="changeQty('${esc(x.id)}',-1)">−</button>
  <b>${x.n}</b>
  <button onclick="changeQty('${esc(x.id)}',1)">+</button>
  </div>
+ </div>`).join('');
 
- </div>
- `).join('');
-
- html+=`
- <div class="totalBox">
- <div style="display:flex;justify-content:space-between">
- <b>Total Amount</b>
- <b class="price">${money(total)}</b>
- </div>
- </div>
- <button class="green" style="width:100%;margin-top:12px" onclick="checkout()">Proceed to Checkout</button>
- `;
+ html+=`<div class="totalBox"><b>Total Amount: ${money(total)}</b></div>
+ <button class="green" style="width:100%;margin-top:12px" onclick="checkout()">Proceed to Checkout</button>`;
  }
-
  show(html);
 }
 
 function checkout(){
-
  let rows=Object.entries(cart).map(([id,n])=>({
- p:ps.find(x=>String(x.id)===String(id)),
- n:Number(n)
+ p:ps.find(x=>String(x.id)===String(id)),n:Number(n)
  })).filter(x=>x.p&&x.n>0);
 
- if(!rows.length){
- alert('Cart empty hai');
- return;
- }
+ if(!rows.length)return alert('Cart empty hai');
 
  let total=rows.reduce((a,x)=>a+x.p.p*x.n,0);
 
  show(`
  <h2>Checkout</h2>
-
  <input id="nm" placeholder="Customer name">
  <input id="ph" type="tel" placeholder="Mobile number">
  <textarea id="ad" placeholder="Full delivery address"></textarea>
-
  <select id="pay">
  <option>Cash on Delivery (COD)</option>
  <option>UPI</option>
  <option>WhatsApp order</option>
  </select>
-
- <div class="totalBox">
- <b>Total: ${money(total)}</b>
- </div>
-
+ <div class="totalBox"><b>Total: ${money(total)}</b></div>
  <button class="green" style="width:100%" onclick="sendOrder()">Continue to Order</button>
-
- <p class="muted">UPI payment confirmation must be checked in your bank app before dispatch.</p>
  `);
 }
 
 function sendOrder(){
-
  let n=document.getElementById('nm').value.trim();
  let phone=document.getElementById('ph').value.trim();
  let address=document.getElementById('ad').value.trim();
  let paym=document.getElementById('pay').value;
 
- if(!n||!phone||!address){
- alert('Please fill all details');
- return;
- }
+ if(!n||!phone||!address){alert('Please fill all details');return;}
+ if(!/^[6-9]\d{9}$/.test(phone)){alert('Sahi 10 digit mobile number dalein');return;}
 
  let rows=Object.entries(cart).map(([id,q])=>{
  let p=ps.find(x=>String(x.id)===String(id));
@@ -367,7 +357,7 @@ function sendOrder(){
  let total=Object.entries(cart).reduce((a,[id,q])=>
  a+(ps.find(p=>String(p.id)===String(id))?.p||0)*q,0);
 
- let msg=`New order GALAXY MOBIL & ACCESSORIES
+ let msg=`New order - GALAXY MOBIL & ACCESSORIES
 Name: ${n}
 Phone: ${phone}
 Address: ${address}
@@ -376,26 +366,17 @@ ${rows}
 Total: ${money(total)}`;
 
  if(paym==='UPI'){
- location.href=`upi://pay?pa=${encodeURIComponent(UPI)}&pn=GALAXY%20MOBIL%20AND%20ACCESSORIES&am=${total.toFixed(2)}&cu=INR`;
-
- setTimeout(()=>{
- window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
- },1000);
-
+ window.open(`upi://pay?pa=${encodeURIComponent(UPI)}&pn=GALAXY%20MOBIL%20AND%20ACCESSORIES&am=${total.toFixed(2)}&cu=INR`,'_blank');
+ setTimeout(()=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank'),1000);
  }else{
- location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
  }
 }
 
 async function adminLogin(){
-
- if(isAdmin){
- adminPanel();
- return;
- }
-
+ if(isAdmin){adminPanel();return;}
  show(`
- <h2>Admin Login</h2>
+ <h2>🔐 Admin Login</h2>
  <input id="adminEmail" type="email" placeholder="Admin Email">
  <input id="adminPass" type="password" placeholder="Admin Password">
  <button onclick="doLogin()">Login</button>
@@ -404,24 +385,15 @@ async function adminLogin(){
 }
 
 async function doLogin(){
-
  let email=document.getElementById('adminEmail').value.trim();
  let password=document.getElementById('adminPass').value;
  let msg=document.getElementById('loginMsg');
 
- if(!email||!password){
- msg.textContent='Email aur password bharein';
- return;
- }
-
+ if(!email||!password){msg.textContent='Email aur password bharein';return;}
  msg.textContent='Login ho raha hai...';
 
  const {data,error}=await db.auth.signInWithPassword({email,password});
-
- if(error){
- msg.textContent='Login nahi hua: '+error.message;
- return;
- }
+ if(error){msg.textContent='Login nahi hua: '+error.message;return;}
 
  const {data:admin,error:adminError}=await db.from('admins')
  .select('id').eq('id',data.user.id).maybeSingle();
@@ -432,47 +404,30 @@ async function doLogin(){
  return;
  }
 
- currentUser=data.user;
- isAdmin=true;
-
- closeModal();
- adminPanel();
- draw();
+ currentUser=data.user;isAdmin=true;
+ closeModal();adminPanel();draw();
 }
 
 function adminPanel(){
-
  document.getElementById('adminArea').innerHTML=`
  <div class="adminBox">
-
- <h3>🔐 Admin Panel</h3>
- <p>Product add karein</p>
-
+ <h3>🔐 Galaxy Admin Panel</h3>
+ <p>Add New Product</p>
  <input id="pn" placeholder="Product name">
  <input id="pp" type="number" placeholder="Price">
-
- <label>Product Category</label>
  <select id="pc">
  ${cats.slice(1).map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}
  </select>
-
- <input id="pi" placeholder="Image URL (optional)">
+ <input id="pi" placeholder="Product Image URL (https://...)">
  <textarea id="pd" placeholder="Product description"></textarea>
-
  <button class="green" onclick="addProduct()">Add Product</button>
  <button class="danger" onclick="logout()">Logout</button>
-
  <p id="adminMsg" class="muted"></p>
-
  </div>`;
 }
 
 async function addProduct(){
-
- if(!isAdmin){
- alert('Admin login required');
- return;
- }
+ if(!isAdmin){alert('Admin login required');return;}
 
  let name=document.getElementById('pn').value.trim();
  let price=Number(document.getElementById('pp').value);
@@ -481,90 +436,48 @@ async function addProduct(){
  let description=document.getElementById('pd').value.trim();
  let msg=document.getElementById('adminMsg');
 
- if(!name||!price||price<1){
- msg.textContent='Product name aur sahi price dalein';
- return;
- }
-
- if(image_url&&!/^https:\/\/.+/i.test(image_url)){
- msg.textContent='Image URL https:// se shuru hona chahiye';
- return;
- }
+ if(!name||!price||price<1){msg.textContent='Product name aur sahi price dalein';return;}
+ if(image_url&&!/^https:\/\/.+/i.test(image_url)){msg.textContent='Image URL https:// se shuru hona chahiye';return;}
 
  msg.textContent='Product add ho raha hai...';
 
- const {error}=await db.from('products').insert([{
- name,price,category,image_url,description
- }]);
+ const {error}=await db.from('products').insert([{name,price,category,image_url,description}]);
 
- if(error){
- msg.textContent='Error: '+error.message;
- return;
- }
+ if(error){msg.textContent='Error: '+error.message;return;}
 
  msg.textContent='Product successfully add ho gaya!';
-
  document.getElementById('pn').value='';
  document.getElementById('pp').value='';
  document.getElementById('pi').value='';
  document.getElementById('pd').value='';
-
  await loadProducts();
 }
 
 async function deleteProduct(id){
-
- if(!isAdmin){
- alert('Admin login required');
- return;
- }
-
+ if(!isAdmin){alert('Admin login required');return;}
  if(!confirm('Kya aap ye product delete karna chahte hain?'))return;
 
  const {error}=await db.from('products').delete().eq('id',id);
-
- if(error){
- alert('Delete error: '+error.message);
- return;
- }
-
+ if(error){alert('Delete error: '+error.message);return;}
  await loadProducts();
 }
 
 async function logout(){
-
  await db.auth.signOut();
-
- currentUser=null;
- isAdmin=false;
-
+ currentUser=null;isAdmin=false;
  document.getElementById('adminArea').innerHTML='';
-
  draw();
-
  alert('Admin logout ho gaya');
 }
 
 async function checkSession(){
-
  const {data}=await db.auth.getSession();
-
  if(data.session){
-
  const user=data.session.user;
-
- const {data:admin}=await db.from('admins')
- .select('id').eq('id',user.id).maybeSingle();
-
- if(admin){
- currentUser=user;
- isAdmin=true;
- adminPanel();
- }else{
- await db.auth.signOut();
+ const {data:admin}=await db.from('admins').select('id').eq('id',user.id).maybeSingle();
+ if(admin){currentUser=user;isAdmin=true;adminPanel();}
+ else{await db.auth.signOut();}
  }
- }
-
  draw();
 }
 
@@ -576,7 +489,6 @@ if('serviceWorker' in navigator){
  navigator.serviceWorker.register('./sw.js').catch(()=>{});
  });
 }
-
 </script>
 </body>
 </html>
