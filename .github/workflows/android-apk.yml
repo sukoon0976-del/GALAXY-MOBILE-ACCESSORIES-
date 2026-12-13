@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -30,8 +31,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Preserve Firebase config
+        run: cp android/app/google-services.json /tmp/google-services.json
+
       - name: Add Android platform
-        run: npx cap add android
+        run: rm -rf android && npx cap add android
+
+      - name: Restore Firebase config
+        run: cp /tmp/google-services.json android/app/google-services.json
 
       - name: Sync Capacitor
         run: npx cap sync android
