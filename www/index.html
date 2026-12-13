@@ -59,7 +59,7 @@ footer{text-align:center;padding:20px;color:#667085}
 <button onclick="cartView()">🛒 Cart <span id="count">0</span></button>
 </div>
 <h2>Welcome to our store</h2>
-<div>New Mobiles · Second Hand · Refurbished · Accessories</div>
+<div>New Mobiles · Second Hand · Old Mobiles · Refurbished · Accessories</div>
 </header>
 
 <main>
@@ -104,7 +104,14 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const WA='919725915958';
 const UPI='9725915958@ybl';
 
-const cats=['All','New Mobiles','Second Hand','Refurbished','Accessories'];
+const cats=[
+'All',
+'New Mobiles',
+'Second Hand',
+'Old Mobiles',
+'Refurbished',
+'Accessories'
+];
 
 let cat='All';
 let ps=[];
@@ -144,7 +151,7 @@ function draw(){
 
  document.getElementById('tabs').innerHTML=cats.map(c=>
  `<button class="tab ${c===cat?'active':''}"
- onclick="selectCategory(${JSON.stringify(c)})">${c}</button>`
+ onclick="selectCategory(${JSON.stringify(c)})">${c==='All'?'All Products':c}</button>`
  ).join('');
 
  let q=document.getElementById('q').value.toLowerCase();
@@ -444,8 +451,9 @@ function adminPanel(){
  <input id="pn" placeholder="Product name">
  <input id="pp" type="number" placeholder="Price">
 
+ <label>Product Category</label>
  <select id="pc">
- ${cats.slice(1).map(c=>`<option>${c}</option>`).join('')}
+ ${cats.slice(1).map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}
  </select>
 
  <input id="pi" placeholder="Image URL (optional)">
