@@ -6,33 +6,48 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101a32">
 <title>GALAXY MOBIL & ACCESSORIES</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
 header{background:linear-gradient(120deg,#101a32,#2563eb);color:white;padding:20px}
 main{max-width:900px;margin:auto;padding:16px}
-.brand{font-size:24px;font-weight:bold}
+.brand{font-size:25px;font-weight:bold}
 .sub{letter-spacing:2px;font-size:11px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-button{border:0;border-radius:10px;padding:11px;background:#2563eb;color:white;font-weight:bold;margin:3px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:10px;margin:8px 0}
+button{border:0;border-radius:10px;padding:11px 14px;background:#2563eb;color:white;font-weight:bold;margin:3px;cursor:pointer}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:10px;margin:8px 0;font-size:15px}
 .tabs{display:flex;gap:8px;overflow:auto;margin:12px 0}
 .tab{white-space:nowrap;background:white;color:#172033;border:1px solid #ccd3df}
 .tab.active{background:#2563eb;color:white}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:white;border-radius:14px;overflow:hidden;padding:12px}
-.pic{height:130px;background:#e8eefb;display:grid;place-items:center;font-size:42px;overflow:hidden}
+.card{background:white;border-radius:14px;overflow:hidden;padding:12px;box-shadow:0 2px 8px #0001}
+.pic{height:130px;background:#e8eefb;display:grid;place-items:center;font-size:42px;overflow:hidden;border-radius:10px}
 .pic img{width:100%;height:100%;object-fit:contain}
 .price{font-weight:bold;color:#1746ad;font-size:18px}
 .muted{color:#667085;font-size:12px}
 .overlay{display:none;position:fixed;inset:0;background:#0009;align-items:end;justify-content:center;z-index:5}
 .panel{background:white;padding:20px;border-radius:18px 18px 0 0;width:100%;max-width:600px;max-height:90vh;overflow:auto}
-.line{padding:10px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:8px}
+.line{padding:12px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:8px}
 .adminBox{background:white;padding:14px;border-radius:14px;margin:15px 0}
 .danger{background:#dc2626}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.overlay{align-items:center}.panel{border-radius:18px}}
+.green{background:#168b48}
+.qty{display:flex;align-items:center;gap:5px}
+.qty button{min-width:34px;padding:8px;margin:0}
+.cartPic{width:68px;height:68px;background:#e8eefb;border-radius:10px;overflow:hidden;flex-shrink:0;display:grid;place-items:center}
+.cartPic img{width:100%;height:100%;object-fit:contain}
+.cartProduct{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.cartInfo{min-width:0}
+.totalBox{background:#eef3ff;padding:14px;border-radius:12px;margin-top:15px}
+footer{text-align:center;padding:20px;color:#667085}
+@media(min-width:650px){
+.grid{grid-template-columns:repeat(3,1fr)}
+.overlay{align-items:center}
+.panel{border-radius:18px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -48,127 +63,299 @@ input,textarea,select{width:100%;padding:12px;border:1px solid #ccd3df;border-ra
 </header>
 
 <main>
+
 <input id="q" placeholder="Search products..." oninput="draw()">
+
 <div class="tabs" id="tabs"></div>
+
 <h3 id="heading">All Products</h3>
 <div id="status" class="muted">Loading products...</div>
 <div class="grid" id="items"></div>
 
-<p class="muted">Morbi, Gujarat · All India Delivery Available<br>
-WhatsApp: +91 9725915958 · UPI: 9725915958@ybl</p>
+<p class="muted">
+Morbi, Gujarat · All India Delivery Available<br>
+WhatsApp: +91 9725915958<br>
+UPI: 9725915958@ybl
+</p>
 
-<div class="muted">
 <button onclick="adminLogin()">Admin Login</button>
-</div>
 <div id="adminArea"></div>
+
 </main>
 
-<div class="overlay" id="modal" onclick="if(event.target===this)this.style.display='none'">
+<footer>© GALAXY MOBIL & ACCESSORIES</footer>
+
+<div class="overlay" id="modal" onclick="if(event.target===this)closeModal()">
 <div class="panel">
-<button style="float:right" onclick="closeModal()">Close</button>
+<button style="float:right" onclick="closeModal()">Close ✕</button>
 <div id="content"></div>
 </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+
 const SUPABASE_URL='https://hcqullutulkcztegyqsb.supabase.co';
 const SUPABASE_KEY='sb_publishable_jvr-UMg0nCQaN90o7cPbNQ_x9XJZCOX';
+
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const WA='919725915958';
 const UPI='9725915958@ybl';
+
 const cats=['All','New Mobiles','Second Hand','Refurbished','Accessories'];
-let cat='All',ps=[],cart=JSON.parse(localStorage.getItem('galaxy_cart')||'{}');
-let currentUser=null,isAdmin=false;
+
+let cat='All';
+let ps=[];
+let cart={};
+
+try{
+ cart=JSON.parse(localStorage.getItem('galaxy_cart')||'{}');
+ if(!cart || typeof cart!=='object' || Array.isArray(cart))cart={};
+}catch(e){cart={};}
+
+let currentUser=null;
+let isAdmin=false;
 
 const money=n=>'₹'+Number(n).toLocaleString('en-IN');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function saveCart(){localStorage.setItem('galaxy_cart',JSON.stringify(cart))}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+
+function saveCart(){
+ localStorage.setItem('galaxy_cart',JSON.stringify(cart));
+}
+
+function cartCount(){
+ return Object.values(cart).reduce((a,b)=>a+Number(b||0),0);
+}
+
+function updateCount(){
+ document.getElementById('count').textContent=cartCount();
+}
 
 function draw(){
+
  document.getElementById('tabs').innerHTML=cats.map(c=>
- `<button class="tab ${c===cat?'active':''}" onclick="cat=${JSON.stringify(c)};draw()">${c}</button>`
+ `<button class="tab ${c===cat?'active':''}"
+ onclick="selectCategory(${JSON.stringify(c)})">${c}</button>`
  ).join('');
 
  let q=document.getElementById('q').value.toLowerCase();
- let a=ps.filter(p=>(cat==='All'||p.c===cat)&&(p.n+' '+p.d).toLowerCase().includes(q));
 
- document.getElementById('heading').textContent=cat==='All'?'All Products':cat;
+ let a=ps.filter(p=>
+ (cat==='All'||p.c===cat)&&
+ (p.n+' '+p.d).toLowerCase().includes(q)
+ );
+
+ document.getElementById('heading').textContent=
+ cat==='All'?'All Products':cat;
+
  document.getElementById('items').innerHTML=a.map(p=>
  `<div class="card">
- <div class="pic">${p.image_url?`<img src="${esc(p.image_url)}" alt="">`: '📱'}</div>
- <b>${esc(p.n)}</b>
+
+ <div class="pic">
+ ${p.image_url
+ ?`<img src="${esc(p.image_url)}" alt="">`
+ :'📱'}
+ </div>
+
+ <h3>${esc(p.n)}</h3>
  <p class="muted">${esc(p.d)}</p>
  <div class="price">${money(p.p)}</div>
- <button onclick="add('${p.id}')">Add to Cart</button>
- ${isAdmin?`<button class="danger" onclick="deleteProduct('${p.id}')">Delete</button>`:''}
+
+ <button onclick="add('${esc(p.id)}')">Add to Cart</button>
+
+ ${isAdmin
+ ?`<button class="danger" onclick="deleteProduct('${esc(p.id)}')">Delete</button>`
+ :''}
+
  </div>`
  ).join('')||'<p>No products available</p>';
 
- document.getElementById('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+ updateCount();
+}
+
+function selectCategory(c){
+ cat=c;
+ draw();
 }
 
 async function loadProducts(){
+
  document.getElementById('status').textContent='Loading products...';
- const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
+
+ const {data,error}=await db.from('products')
+ .select('*').order('created_at',{ascending:false});
+
  if(error){
-  document.getElementById('status').textContent='Products load nahi hue. Internet aur Supabase settings check karein.';
-  return;
+ document.getElementById('status').textContent=
+ 'Products load nahi hue. Internet aur Supabase settings check karein.';
+ return;
  }
- ps=data.map(p=>({id:p.id,n:p.name,c:p.category,p:Number(p.price),d:p.description||'',image_url:p.image_url||''}));
- document.getElementById('status').textContent=ps.length?'':'Abhi koi product nahi hai.';
+
+ ps=(data||[]).map(p=>({
+ id:p.id,
+ n:p.name,
+ c:p.category,
+ p:Number(p.price),
+ d:p.description||'',
+ image_url:p.image_url||''
+ }));
+
+ document.getElementById('status').textContent=
+ ps.length?'':'Abhi koi product nahi hai.';
+
  draw();
 }
 
 function add(id){
- cart[id]=(cart[id]||0)+1;
+ cart[id]=(Number(cart[id])||0)+1;
  saveCart();
  draw();
+}
+
+function changeQty(id,change){
+
+ let next=(Number(cart[id])||0)+change;
+
+ if(next<=0){
+ delete cart[id];
+ }else{
+ cart[id]=next;
+ }
+
+ saveCart();
+ draw();
+ cartView();
 }
 
 function show(s){
  document.getElementById('content').innerHTML=s;
  document.getElementById('modal').style.display='flex';
 }
-function closeModal(){document.getElementById('modal').style.display='none'}
+
+function closeModal(){
+ document.getElementById('modal').style.display='none';
+}
 
 function cartView(){
- let rows=Object.entries(cart).map(([id,n])=>({p:ps.find(x=>String(x.id)===String(id)),n})).filter(x=>x.p);
+
+ let rows=Object.entries(cart).map(([id,n])=>({
+ p:ps.find(x=>String(x.id)===String(id)),
+ id,
+ n:Number(n)
+ })).filter(x=>x.p&&x.n>0);
+
  let total=rows.reduce((a,x)=>a+x.p.p*x.n,0);
- show('<h2>Your Cart</h2>'+rows.map(x=>
- `<div class="line">${esc(x.p.n)} × ${x.n} <b>${money(x.p.p*x.n)}</b></div>`
- ).join('')+`<h3>Total: ${money(total)}</h3>${rows.length?'<button onclick="checkout()">Checkout</button>':'Cart empty'}`);
+
+ let html='<h2>🛒 My Shopping Cart</h2>';
+
+ if(!rows.length){
+ html+='<div style="text-align:center;padding:30px">🛒<h3>Your Cart is Empty</h3><p class="muted">Please add some products.</p></div>';
+ }else{
+
+ html+=rows.map(x=>`
+ <div class="line" style="align-items:center">
+
+ <div class="cartProduct">
+
+ <div class="cartPic">
+ ${x.p.image_url
+ ?`<img src="${esc(x.p.image_url)}" alt="">`
+ :'📱'}
+ </div>
+
+ <div class="cartInfo">
+ <b>${esc(x.p.n)}</b>
+ <div class="price">${money(x.p.p)}</div>
+ <div class="muted">Subtotal: ${money(x.p.p*x.n)}</div>
+ </div>
+
+ </div>
+
+ <div class="qty">
+ <button class="danger" onclick="changeQty('${esc(x.id)}',-1)">−</button>
+ <b>${x.n}</b>
+ <button onclick="changeQty('${esc(x.id)}',1)">+</button>
+ </div>
+
+ </div>
+ `).join('');
+
+ html+=`
+ <div class="totalBox">
+ <div style="display:flex;justify-content:space-between">
+ <b>Total Amount</b>
+ <b class="price">${money(total)}</b>
+ </div>
+ </div>
+ <button class="green" style="width:100%;margin-top:12px" onclick="checkout()">Proceed to Checkout</button>
+ `;
+ }
+
+ show(html);
 }
 
 function checkout(){
- let total=Object.entries(cart).reduce((a,[id,n])=>a+(ps.find(p=>String(p.id)===String(id))?.p||0)*n,0);
- show(`<h2>Checkout</h2>
+
+ let rows=Object.entries(cart).map(([id,n])=>({
+ p:ps.find(x=>String(x.id)===String(id)),
+ n:Number(n)
+ })).filter(x=>x.p&&x.n>0);
+
+ if(!rows.length){
+ alert('Cart empty hai');
+ return;
+ }
+
+ let total=rows.reduce((a,x)=>a+x.p.p*x.n,0);
+
+ show(`
+ <h2>Checkout</h2>
+
  <input id="nm" placeholder="Customer name">
- <input id="ph" placeholder="Mobile number">
+ <input id="ph" type="tel" placeholder="Mobile number">
  <textarea id="ad" placeholder="Full delivery address"></textarea>
+
  <select id="pay">
  <option>Cash on Delivery (COD)</option>
  <option>UPI</option>
  <option>WhatsApp order</option>
  </select>
- <h3>Total: ${money(total)}</h3>
- <button onclick="sendOrder()">Continue</button>
- <p class="muted">UPI payment confirmation must be checked in your bank app before dispatch.</p>`);
+
+ <div class="totalBox">
+ <b>Total: ${money(total)}</b>
+ </div>
+
+ <button class="green" style="width:100%" onclick="sendOrder()">Continue to Order</button>
+
+ <p class="muted">UPI payment confirmation must be checked in your bank app before dispatch.</p>
+ `);
 }
 
 function sendOrder(){
+
  let n=document.getElementById('nm').value.trim();
  let phone=document.getElementById('ph').value.trim();
  let address=document.getElementById('ad').value.trim();
  let paym=document.getElementById('pay').value;
- if(!n||!phone||!address){alert('Please fill all details');return}
 
- let lines=Object.entries(cart).map(([id,q])=>{
-  let p=ps.find(x=>String(x.id)===String(id));
-  return p?`${p.n} x ${q} = ${money(p.p*q)}`:'';
- }).join('\n');
+ if(!n||!phone||!address){
+ alert('Please fill all details');
+ return;
+ }
+
+ let rows=Object.entries(cart).map(([id,q])=>{
+ let p=ps.find(x=>String(x.id)===String(id));
+ return p?`${p.n} x ${q} = ${money(p.p*q)}`:'';
+ }).filter(Boolean).join('\n');
 
  let total=Object.entries(cart).reduce((a,[id,q])=>
  a+(ps.find(p=>String(p.id)===String(id))?.p||0)*q,0);
@@ -178,71 +365,107 @@ Name: ${n}
 Phone: ${phone}
 Address: ${address}
 Payment: ${paym}
-${lines}
+${rows}
 Total: ${money(total)}`;
 
  if(paym==='UPI'){
-  location.href=`upi://pay?pa=${encodeURIComponent(UPI)}&pn=GALAXY%20MOBIL%20AND%20ACCESSORIES&am=${total.toFixed(2)}&cu=INR`;
-  setTimeout(()=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank'),1000);
+ location.href=`upi://pay?pa=${encodeURIComponent(UPI)}&pn=GALAXY%20MOBIL%20AND%20ACCESSORIES&am=${total.toFixed(2)}&cu=INR`;
+
+ setTimeout(()=>{
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+ },1000);
+
  }else{
-  location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+ location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
  }
 }
 
 async function adminLogin(){
- if(isAdmin){adminPanel();return}
- show(`<h2>Admin Login</h2>
+
+ if(isAdmin){
+ adminPanel();
+ return;
+ }
+
+ show(`
+ <h2>Admin Login</h2>
  <input id="adminEmail" type="email" placeholder="Admin Email">
  <input id="adminPass" type="password" placeholder="Admin Password">
  <button onclick="doLogin()">Login</button>
- <p id="loginMsg" class="muted"></p>`);
+ <p id="loginMsg" class="muted"></p>
+ `);
 }
 
 async function doLogin(){
+
  let email=document.getElementById('adminEmail').value.trim();
  let password=document.getElementById('adminPass').value;
  let msg=document.getElementById('loginMsg');
- if(!email||!password){msg.textContent='Email aur password bharein';return}
+
+ if(!email||!password){
+ msg.textContent='Email aur password bharein';
+ return;
+ }
+
  msg.textContent='Login ho raha hai...';
 
  const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){msg.textContent='Login nahi hua: '+error.message;return}
 
- const {data:admin,error:adminError}=await db.from('admins').select('id').eq('id',data.user.id).maybeSingle();
+ if(error){
+ msg.textContent='Login nahi hua: '+error.message;
+ return;
+ }
+
+ const {data:admin,error:adminError}=await db.from('admins')
+ .select('id').eq('id',data.user.id).maybeSingle();
 
  if(adminError||!admin){
-  await db.auth.signOut();
-  msg.textContent='Ye account Admin nahi hai.';
-  return;
+ await db.auth.signOut();
+ msg.textContent='Ye account Admin nahi hai.';
+ return;
  }
 
  currentUser=data.user;
  isAdmin=true;
+
  closeModal();
  adminPanel();
  draw();
 }
 
 function adminPanel(){
+
  document.getElementById('adminArea').innerHTML=`
  <div class="adminBox">
- <h3>Admin Panel</h3>
+
+ <h3>🔐 Admin Panel</h3>
  <p>Product add karein</p>
+
  <input id="pn" placeholder="Product name">
  <input id="pp" type="number" placeholder="Price">
+
  <select id="pc">
  ${cats.slice(1).map(c=>`<option>${c}</option>`).join('')}
  </select>
+
  <input id="pi" placeholder="Image URL (optional)">
  <textarea id="pd" placeholder="Product description"></textarea>
- <button onclick="addProduct()">Add Product</button>
+
+ <button class="green" onclick="addProduct()">Add Product</button>
  <button class="danger" onclick="logout()">Logout</button>
+
  <p id="adminMsg" class="muted"></p>
+
  </div>`;
 }
 
 async function addProduct(){
- if(!isAdmin){alert('Admin login required');return}
+
+ if(!isAdmin){
+ alert('Admin login required');
+ return;
+ }
+
  let name=document.getElementById('pn').value.trim();
  let price=Number(document.getElementById('pp').value);
  let category=document.getElementById('pc').value;
@@ -250,51 +473,90 @@ async function addProduct(){
  let description=document.getElementById('pd').value.trim();
  let msg=document.getElementById('adminMsg');
 
- if(!name||!price||price<1){msg.textContent='Product name aur sahi price dalein';return}
- if(image_url&&!/^https:\/\/.+/i.test(image_url)){msg.textContent='Image URL https:// se shuru hona chahiye';return}
+ if(!name||!price||price<1){
+ msg.textContent='Product name aur sahi price dalein';
+ return;
+ }
+
+ if(image_url&&!/^https:\/\/.+/i.test(image_url)){
+ msg.textContent='Image URL https:// se shuru hona chahiye';
+ return;
+ }
 
  msg.textContent='Product add ho raha hai...';
- const {error}=await db.from('products').insert([{name,price,category,image_url,description}]);
- if(error){msg.textContent='Error: '+error.message;return}
+
+ const {error}=await db.from('products').insert([{
+ name,price,category,image_url,description
+ }]);
+
+ if(error){
+ msg.textContent='Error: '+error.message;
+ return;
+ }
 
  msg.textContent='Product successfully add ho gaya!';
+
  document.getElementById('pn').value='';
  document.getElementById('pp').value='';
  document.getElementById('pi').value='';
  document.getElementById('pd').value='';
+
  await loadProducts();
 }
 
 async function deleteProduct(id){
- if(!isAdmin){alert('Admin login required');return}
+
+ if(!isAdmin){
+ alert('Admin login required');
+ return;
+ }
+
  if(!confirm('Kya aap ye product delete karna chahte hain?'))return;
+
  const {error}=await db.from('products').delete().eq('id',id);
- if(error){alert('Delete error: '+error.message);return}
+
+ if(error){
+ alert('Delete error: '+error.message);
+ return;
+ }
+
  await loadProducts();
 }
 
 async function logout(){
+
  await db.auth.signOut();
+
  currentUser=null;
  isAdmin=false;
+
  document.getElementById('adminArea').innerHTML='';
+
  draw();
+
  alert('Admin logout ho gaya');
 }
 
 async function checkSession(){
+
  const {data}=await db.auth.getSession();
+
  if(data.session){
-  const user=data.session.user;
-  const {data:admin}=await db.from('admins').select('id').eq('id',user.id).maybeSingle();
-  if(admin){
-   currentUser=user;
-   isAdmin=true;
-   adminPanel();
-  }else{
-   await db.auth.signOut();
-  }
+
+ const user=data.session.user;
+
+ const {data:admin}=await db.from('admins')
+ .select('id').eq('id',user.id).maybeSingle();
+
+ if(admin){
+ currentUser=user;
+ isAdmin=true;
+ adminPanel();
+ }else{
+ await db.auth.signOut();
  }
+ }
+
  draw();
 }
 
@@ -302,8 +564,11 @@ loadProducts();
 checkSession();
 
 if('serviceWorker' in navigator){
- addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+ addEventListener('load',()=>{
+ navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ });
 }
+
 </script>
 </body>
 </html>
