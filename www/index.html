@@ -9,179 +9,70 @@
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- color:#292936;
- background:#fff;
- padding-bottom:75px;
-}
+body{margin:0;font-family:Arial,sans-serif;color:#292936;background:#fff;padding-bottom:75px}
 button{border:0;cursor:pointer;font-weight:bold}
 input,textarea,select{font-family:Arial,sans-serif}
 
-.top{
- display:flex;align-items:center;gap:10px;
- padding:13px 15px;background:#fff;
- position:sticky;top:0;z-index:5;
-}
-.logo{
- width:43px;height:43px;border-radius:50%;
- background:#172d5c;color:white;
- display:grid;place-items:center;font-size:24px;
-}
+.top{display:flex;align-items:center;gap:10px;padding:13px 15px;background:#fff;position:sticky;top:0;z-index:5}
+.logo{width:43px;height:43px;border-radius:50%;background:#172d5c;color:white;display:grid;place-items:center;font-size:24px}
 .brand{flex:1}
 .brand b{font-size:20px;color:#a32c80}
 .brand small{display:block;font-size:10px;letter-spacing:1px}
 .actions{display:flex;gap:12px}
 .actions button{background:white;font-size:25px;color:#292936}
 
-.search{
- display:flex;align-items:center;
- margin:8px 14px 13px;
- height:49px;padding:0 12px;
- border:1px solid #d6d6dc;border-radius:15px;
- gap:9px;background:#fff;
-}
-.search input{
- border:0;outline:0;flex:1;min-width:0;
- font-size:15px;
-}
+.search{display:flex;align-items:center;margin:8px 14px 13px;height:49px;padding:0 12px;border:1px solid #d6d6dc;border-radius:15px;gap:9px;background:#fff}
+.search input{border:0;outline:0;flex:1;min-width:0;font-size:15px}
 .search button{background:white;font-size:20px}
 
-.location{
- padding:13px 15px;background:#f7f8fc;
- font-weight:bold;color:#41465a;
-}
+.location{padding:13px 15px;background:#f7f8fc;font-weight:bold;color:#41465a}
 .heading{font-size:18px;font-weight:bold;padding:16px 14px 10px}
 
-.categories{
- display:flex;gap:10px;overflow-x:auto;
- padding:5px 14px 13px;
- scrollbar-width:none;
-}
-.cat{
- min-width:91px;text-align:center;
- background:#f7f7fa;border-radius:12px;
- padding:9px 5px;font-size:12px;
-}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:5px 14px 13px;scrollbar-width:none}
+.cat{min-width:100px;text-align:center;background:#f7f7fa;border-radius:12px;padding:9px 5px;font-size:12px;cursor:pointer}
 .cat .emoji{font-size:34px;height:46px}
 .cat.active{border:2px solid #a32c80;background:#fff0fa}
 
-.quick{
- display:flex;gap:12px;overflow-x:auto;
- padding:3px 14px 13px;
- scrollbar-width:none;
-}
-.quick div{min-width:75px;text-align:center;font-size:12px}
-.quick span{
- display:grid;place-items:center;
- background:#f5f5f7;border-radius:12px;
- height:62px;font-size:27px;margin-bottom:5px;
-}
+.quick{display:flex;gap:12px;overflow-x:auto;padding:3px 14px 13px;scrollbar-width:none}
+.quick button{min-width:75px;text-align:center;font-size:12px;background:white;color:#292936;font-weight:normal}
+.quick span{display:grid;place-items:center;background:#f5f5f7;border-radius:12px;height:62px;font-size:27px;margin-bottom:5px}
 
-.banner{
- margin:10px 13px;border-radius:14px;
- background:linear-gradient(110deg,#172d5c,#a32c80);
- color:white;padding:20px 17px;
-}
+.banner{margin:10px 13px;border-radius:14px;background:linear-gradient(110deg,#172d5c,#a32c80);color:white;padding:20px 17px}
 .banner h2{margin:0 0 7px;font-size:21px}
 .banner p{font-size:13px;margin:0 0 13px}
-.banner button{
- background:white;color:#a32c80;
- padding:10px 18px;border-radius:20px;
-}
+.banner button{background:white;color:#a32c80;padding:10px 18px;border-radius:20px}
 
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:9px;padding:0 9px;
-}
-.card{
- border:1px solid #ededf0;
- border-radius:10px;overflow:hidden;
- background:white;min-width:0;
-}
-.productImage{
- height:185px;background:#fff;
- position:relative;display:grid;
- place-items:center;overflow:hidden;
-}
-.productImage img{
- width:100%;height:100%;
- object-fit:contain;
-}
-.heart{
- position:absolute;right:7px;top:7px;
- background:#fff;border-radius:50%;
- width:33px;height:33px;font-size:19px;
- color:#a32c80;box-shadow:0 1px 5px #ddd;
-}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 9px}
+.card{border:1px solid #ededf0;border-radius:10px;overflow:hidden;background:white;min-width:0}
+.productImage{height:185px;background:#fff;position:relative;display:grid;place-items:center;overflow:hidden}
+.productImage img{width:100%;height:100%;object-fit:contain}
+.heart{position:absolute;right:7px;top:7px;background:#fff;border-radius:50%;width:33px;height:33px;font-size:19px;color:#a32c80;box-shadow:0 1px 5px #ddd}
 .productInfo{padding:9px}
-.productInfo h3{
- font-size:14px;font-weight:normal;
- margin:0 0 8px;min-height:32px;
-}
+.productInfo h3{font-size:14px;font-weight:normal;margin:0 0 8px;min-height:32px}
 .price{font-size:18px;font-weight:bold;color:#222}
 .delivery{font-size:11px;color:#777;margin-top:6px}
-.add{
- width:100%;background:#a32c80;color:white;
- padding:10px;border-radius:7px;margin-top:9px;
-}
+.add{width:100%;background:#a32c80;color:white;padding:10px;border-radius:7px;margin-top:9px}
 .muted{font-size:12px;color:#777;padding:0 13px}
 
-.bottom{
- position:fixed;bottom:0;left:0;right:0;
- height:68px;background:white;
- border-top:1px solid #eee;
- display:flex;justify-content:space-around;
- z-index:6;
-}
-.bottom button{
- background:white;color:#666;flex:1;font-size:11px;
-}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:68px;background:white;border-top:1px solid #eee;display:flex;justify-content:space-around;z-index:6}
+.bottom button{background:white;color:#666;flex:1;font-size:11px}
 .bottom span{display:block;font-size:23px;margin-bottom:4px}
 .bottom button.active{color:#a32c80}
 
-.overlay{
- display:none;position:fixed;inset:0;
- background:#0008;z-index:10;
- align-items:flex-end;justify-content:center;
-}
-.panel{
- background:white;width:100%;max-width:600px;
- max-height:90vh;overflow:auto;
- padding:18px;border-radius:20px 20px 0 0;
-}
-.panel input,.panel textarea,.panel select{
- width:100%;padding:12px;border:1px solid #ccc;
- border-radius:9px;margin:7px 0;font-size:15px;
-}
-.panel button{
- padding:10px 13px;border-radius:8px;
- background:#a32c80;color:white;margin:3px;
-}
-.line{
- display:flex;align-items:center;justify-content:space-between;
- gap:8px;border-bottom:1px solid #eee;padding:12px 0;
-}
-.cartPic{
- width:60px;height:60px;background:#f5f5f5;
- border-radius:8px;overflow:hidden;flex-shrink:0;
-}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:flex-end;justify-content:center}
+.panel{background:white;width:100%;max-width:600px;max-height:90vh;overflow:auto;padding:18px;border-radius:20px 20px 0 0}
+.panel input,.panel textarea,.panel select{width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;margin:7px 0;font-size:15px}
+.panel button{padding:10px 13px;border-radius:8px;background:#a32c80;color:white;margin:3px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:12px 0}
+.cartPic{width:60px;height:60px;background:#f5f5f5;border-radius:8px;overflow:hidden;flex-shrink:0}
 .cartPic img{width:100%;height:100%;object-fit:contain}
 .cartProduct{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
 .qty{display:flex;align-items:center;gap:5px}
 .qty button{padding:7px 11px}
-.totalBox{
- background:#f5f5fa;padding:14px;
- border-radius:10px;margin-top:12px;
-}
+.totalBox{background:#f5f5fa;padding:14px;border-radius:10px;margin-top:12px}
 .green{background:#168b48!important}
 .danger{background:#dc2626!important}
-.adminBox{
- padding:15px;background:#f6f6fa;
- border-radius:12px;margin:15px 0;
-}
+.adminBox{padding:15px;background:#f6f6fa;border-radius:12px;margin:15px 0}
 footer{text-align:center;padding:20px;color:#777}
 
 @media(min-width:650px){
@@ -220,12 +111,12 @@ footer{text-align:center;padding:20px;color:#777}
 
 <div class="heading">Explore More</div>
 <div class="quick">
- <div><span>📱</span>Mobiles</div>
- <div><span>🎧</span>Earphones</div>
- <div><span>🔌</span>Chargers</div>
- <div><span>⌚</span>Smart Watch</div>
- <div><span>📱</span>Covers</div>
- <div><span>🔋</span>Power Bank</div>
+ <button onclick="selectCategory('New Phone')"><span>📱</span>New Phones</button>
+ <button onclick="selectCategory('Accessories')"><span>🎧</span>Earphones</button>
+ <button onclick="selectCategory('Accessories')"><span>🔌</span>Chargers</button>
+ <button onclick="selectCategory('Accessories')"><span>⌚</span>Smart Watch</button>
+ <button onclick="selectCategory('Accessories')"><span>📱</span>Covers</button>
+ <button onclick="selectCategory('Accessories')"><span>🔋</span>Power Bank</button>
 </div>
 
 <div class="banner">
@@ -272,7 +163,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const WA='919725915958';
 const UPI='9725915958@ybl';
 
-const cats=['All','New Mobiles','Second Hand','Old Mobiles','Refurbished','Accessories'];
+const cats=['All','New Phone','Second Hand','Old Phone','Refurbished Phone','Accessories'];
 const icons=['🛍️','📱','📲','☎️','♻️','🎧'];
 
 let cat='All',ps=[],cart={},wishlist=[];
@@ -292,17 +183,38 @@ function saveWishlist(){localStorage.setItem('galaxy_wishlist',JSON.stringify(wi
 function cartCount(){return Object.values(cart).reduce((a,b)=>a+Number(b||0),0)}
 function updateCount(){document.getElementById('count').textContent=cartCount()}
 
+/* Old and new category names are matched here */
+function normalizeCategory(value){
+ return String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+}
+
+function categoryMatches(productCategory,selectedCategory){
+ if(selectedCategory==='All')return true;
+
+ const value=normalizeCategory(productCategory);
+
+ const groups={
+  'New Phone':['newphone','newphones','newmobile','newmobiles','new'],
+  'Second Hand':['secondhand','secondhandphone','secondhandphones','used','usedphone','usedphones','preowned','preownedphone'],
+  'Old Phone':['oldphone','oldphones','oldmobile','oldmobiles'],
+  'Refurbished Phone':['refurbished','refurbishedphone','refurbishedphones','refurbishedmobile','refurbishedmobiles'],
+  'Accessories':['accessories','accessory','mobileaccessories']
+ };
+
+ return (groups[selectedCategory]||[]).includes(value);
+}
+
 function draw(){
  document.getElementById('categories').innerHTML=cats.map((c,i)=>`
- <div class="cat ${c===cat?'active':''}" onclick="selectCategory(${JSON.stringify(c)})">
+ <div class="cat ${c===cat?'active':''}" onclick='selectCategory(${JSON.stringify(c)})'>
  <div class="emoji">${icons[i]}</div>
  ${c==='All'?'All Products':esc(c)}
  </div>`).join('');
 
- let q=document.getElementById('q').value.toLowerCase();
+ let q=document.getElementById('q').value.toLowerCase().trim();
 
  let a=ps.filter(p=>
- (cat==='All'||p.c===cat)&&
+ categoryMatches(p.c,cat)&&
  (p.n+' '+p.d).toLowerCase().includes(q)
  );
 
@@ -322,9 +234,15 @@ function draw(){
    <button class="add" onclick="add('${esc(p.id)}')">Add to Cart</button>
    ${isAdmin?`<button class="danger" onclick="deleteProduct('${esc(p.id)}')">Delete</button>`:''}
   </div>
- </div>`).join('')||'<p style="padding:15px">No products available.</p>';
+ </div>`).join('')||'<p style="padding:15px">No products available in this category.</p>';
 
  updateCount();
+}
+
+function selectCategory(c){
+ cat=c;
+ draw();
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function voiceSearch(){
@@ -338,11 +256,6 @@ function voiceSearch(){
  };
  r.onerror=()=>alert('Voice search dobara try karein.');
  r.start();
-}
-
-function selectCategory(c){
- cat=c;draw();
- window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function nav(name,el){
@@ -370,12 +283,17 @@ async function loadProducts(){
 
  if(error){
  document.getElementById('status').textContent='Products load nahi hue. Internet ya Supabase settings check karein.';
+ console.error(error);
  return;
  }
 
  ps=(data||[]).map(p=>({
- id:p.id,n:p.name,c:p.category,p:Number(p.price),
- d:p.description||'',image_url:p.image_url||''
+ id:p.id,
+ n:p.name,
+ c:p.category,
+ p:Number(p.price),
+ d:p.description||'',
+ image_url:p.image_url||''
  }));
 
  document.getElementById('status').textContent=ps.length?'':'Abhi koi product nahi hai.';
@@ -624,7 +542,7 @@ async function checkSession(){
  const {data:admin}=await db.from('admins')
  .select('id').eq('id',user.id).maybeSingle();
  if(admin){
- currentUser=user;isAdmin=true;adminPanel();
+ currentUser=user;isAdmin=true;adminPanel();draw();
  }
  }
 }
