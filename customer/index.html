@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GALAXY MOBILE MART</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f7f7fa;color:#222;padding-bottom:65px}
+header{background:#172d5c;color:white;padding:17px;font-size:22px;font-weight:bold}
+header small{display:block;font-size:11px;letter-spacing:2px}
+.search{padding:12px;display:flex;gap:8px}
+input,textarea,select{padding:12px;border:1px solid #ddd;border-radius:8px;width:100%;font-size:15px}
+button{background:#a32c80;color:white;border:0;border-radius:8px;padding:11px;font-weight:bold}
+.wrap{padding:12px}
+.banner{background:linear-gradient(110deg,#172d5c,#a32c80);color:white;padding:20px;border-radius:12px}
+.cats{display:flex;gap:8px;overflow:auto;margin:12px 0}
+.cats button{white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:white;border:1px solid #ddd;border-radius:10px;overflow:hidden}
+.pic{height:140px;display:grid;place-items:center}
+.pic img{width:100%;height:100%;object-fit:contain}
+.info{padding:10px}
+.price{font-size:18px;font-weight:bold;margin:8px 0}
+.full{width:100%;margin-top:8px}
+.muted{font-size:12px;color:#777}
+nav{position:fixed;bottom:0;background:white;width:100%;display:flex;justify-content:space-around;padding:8px}
+nav button{background:white;color:#222}
+.modal{display:none;position:fixed;inset:0;background:#0008;align-items:flex-end}
+.panel{background:white;border-radius:18px 18px 0 0;padding:18px;width:100%;max-height:90vh;overflow:auto}
+.panel input,.panel textarea,.panel select{margin:6px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>✦ GALAXY MOBILE MART
+<small>MOBILE • ACCESSORIES • REPAIRING</small>
+</header>
+
+<div class="search">
+<input id="search" placeholder="Search mobile or product..." oninput="draw()">
+<button onclick="cartView()">🛒 <span id="count">0</span></button>
+</div>
+
+<div class="wrap">
+<p>📍 Delivering to Morbi - 363641</p>
+
+<div class="banner">
+<h2>GALAXY MEGA SALE</h2>
+<p>Mobiles & Accessories at great prices!</p>
+<button onclick="setCat('All')">Shop Now</button>
+</div>
+
+<h3>Shop by Category</h3>
+<div class="cats" id="cats"></div>
+
+<h3 id="heading">All Products</h3>
+<p id="status">Loading products...</p>
+<div class="grid" id="products"></div>
+
+<p class="muted">Morbi, Gujarat | All India Delivery</p>
+<p class="muted">WhatsApp: 9725915958</p>
+</div>
+
+<nav>
+<button onclick="setCat('All')">⌂ Home</button>
+<button onclick="cartView()">🛒 Cart</button>
+<button onclick="ordersView()">▣ Orders</button>
+</nav>
+
+<div class="modal" id="modal" onclick="if(event.target===this)hide()">
+<div class="panel">
+<button onclick="hide()">✕ Close</button>
+<div id="content"></div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+const db=supabase.createClient(
+ GALAXY_SUPABASE_URL,
+ GALAXY_SUPABASE_KEY
+);
+
+const WA='919725915958';
+const UPI='9725915958@ybl';
+
+const categories=[
+'All','New Phone','Second Hand','Old Phone',
+'Refurbished Phone','Accessories','Display',
+'Motherboard','Body','Back Panel','CC Board',
+'Speaker','Battery','Mobile Repairing'
+];
+
+let products=[];
+let cart={};
+let cat='All';
+
+try{
+ cart=JSON.parse(localStorage.getItem('gm_cart')||'{}');
+}catch(e){cart={}}
+
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+
+function show(html){
+ document.getElementById('content').innerHTML=html;
+ document.getElementById('modal').style.display='flex';
+}
+
+function hide(){
+ document.getElementById('modal').style.display='none';
+}
+
+function setCat(c){
+ cat=c;
+ draw();
+}
+
+function draw(){
+ document.getElementById('cats').innerHTML=
+ categories.map(c=>
+ `<button onclick="setCat('${c}')">${c==='All'?'All Products':c}</button>`
+ ).join('');
+
+ let q=document.getElementById('search').value.toLowerCase();
+
+ let list=products.filter(p=>
+ (cat==='All'||p.category===cat)&&
+ (p.name+' '+(p.description||'')).toLowerCase().includes(q)
+ );
+
+ document.getElementById('heading').textContent=cat;
+
+ document.getElementById('products').innerHTML=
+ list.map(p=>`
+ <div class="card">
+ <div class="pic">
+ ${p.image_url?
+ `<img src="${p.image_url}" alt="">`:'📱'}
+ </div>
+ <div class="info">
+ <b>${p.name}</b>
+ <p class="muted">${p.category}</p>
+ <div class="price">${money(p.price)}</div>
+ <button class="full" onclick="add('${p.id}')">Add to Cart</button>
+ </div>
+ </div>
+ `).join('')||'<p>No products available.</p>';
+
+ document.getElementById('count').textContent=
+ Object.values(cart).reduce((a,b)=>a+b,0);
+}
+
+async function loadProducts(){
+ const {data,error}=await db.from('products')
+ .select('*').eq('active',true)
+ .order('created_at',{ascending:false});
+
+ if(error){
+ document.getElementById('status').textContent=
+ 'Products load nahi hue: '+error.message;
+ return;
+ }
+
+ products=data||[];
+ document.getElementById('status').textContent=
+ products.length?'':'Abhi koi product nahi hai.';
+ draw();
+}
+
+function add(id){
+ cart[id]=(cart[id]||0)+1;
+ localStorage.setItem('gm_cart',JSON.stringify(cart));
+ draw();
+}
+
+function cartView(){
+ let rows=Object.entries(cart).map(([id,qty])=>({
+ p:products.find(x=>String(x.id)===id),qty
+ })).filter(x=>x.p);
+
+ let total=rows.reduce((s,x)=>s+x.p.price*x.qty,0);
+
+ show('<h2>My Shopping Cart</h2>'+
+ (rows.length?rows.map(x=>`
+ <p>${x.p.name} × ${x.qty}
+ <button onclick="changeQty('${x.p.id}',-1)">−</button>
+ <button onclick="changeQty('${x.p.id}',1)">+</button>
+ ${money(x.p.price*x.qty)}</p>
+ `).join('')+
+ `<h3>Total: ${money(total)}</h3>
+ <button class="full" onclick="checkout()">Proceed to Checkout</button>`
+ :'<p>Your cart is empty.</p>'));
+}
+
+function changeQty(id,n){
+ cart[id]=(cart[id]||0)+n;
+ if(cart[id]<=0)delete cart[id];
+ localStorage.setItem('gm_cart',JSON.stringify(cart));
+ cartView();draw();
+}
+
+function checkout(){
+ show(`
+ <h2>Checkout</h2>
+ <input id="name" placeholder="Customer Name">
+ <input id="phone" placeholder="10 digit Mobile Number">
+ <textarea id="address" placeholder="Full Delivery Address"></textarea>
+ <select id="payment">
+ <option>Cash on Delivery</option>
+ <option>UPI</option>
+ <option>WhatsApp Order</option>
+ <option>Net Banking</option>
+ </select>
+ <button class="full" onclick="placeOrder()">Place Order</button>
+ `);
+}
+
+async function placeOrder(){
+ let name=document.getElementById('name').value.trim();
+ let phone=document.getElementById('phone').value.trim();
+ let address=document.getElementById('address').value.trim();
+ let payment=document.getElementById('payment').value;
+
+ if(!name||!address||!/^[6-9][0-9]{9}$/.test(phone)){
+ alert('Sahi details bharein');
+ return;
+ }
+
+ let items=Object.entries(cart).map(([id,qty])=>{
+ let p=products.find(x=>String(x.id)===id);
+ return p?{
+ product_id:p.id,
+ name:p.name,
+ price:Number(p.price),
+ quantity:qty
+ }:null;
+ }).filter(Boolean);
+
+ if(!items.length)return;
+
+ let total=items.reduce((s,x)=>s+x.price*x.quantity,0);
+
+ const {data,error}=await db.from('orders').insert([{
+ customer_name:name,
+ phone:phone,
+ address:address,
+ payment_method:payment,
+ items:items,
+ total:total,
+ status:'New'
+ }]).select('id').single();
+
+ if(error){
+ alert('Order save nahi hua: '+error.message);
+ return;
+ }
+
+ let message=
+ `GALAXY MOBILE MART Order #${data.id}
+Name: ${name}
+Phone: ${phone}
+Address: ${address}
+Payment: ${payment}
+Total: ${money(total)}`;
+
+ cart={};
+ localStorage.removeItem('gm_cart');
+
+ if(payment==='UPI'){
+ window.location.href=
+ `upi://pay?pa=${encodeURIComponent(UPI)}&pn=GALAXY%20MOBILE%20MART&am=${total.toFixed(2)}&cu=INR`;
+ }
+
+ setTimeout(()=>{
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(message),'_blank');
+ },700);
+
+ show('<h2>Order Submitted!</h2><p>Order ID: '+data.id+'</p>');
+ draw();
+}
+
+function ordersView(){
+ show('<h2>My Orders</h2><p>Order history setup will be added next.</p>');
+}
+
+loadProducts();
+</script>
+</body>
+</html>
