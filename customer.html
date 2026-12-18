@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Galaxy Mobile Mart</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;font-family:Arial;color:#111827}
+header{background:#111827;color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;color:#d1d5db}
+main{padding:16px;max-width:850px;margin:auto}
+h2{font-size:20px}
+#status{color:#555;font-size:14px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.card{background:white;border-radius:12px;padding:12px;box-shadow:0 2px 9px #0001}
+.card img{width:100%;height:135px;object-fit:contain}
+.card h3{font-size:16px;margin:10px 0 5px}
+.brand{color:#666;font-size:13px}
+.price{font-size:19px;font-weight:bold;color:#087443;margin-top:9px}
+.stock{font-size:12px;color:#666;margin-top:5px}
+footer{text-align:center;padding:25px;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>GALAXY MOBILE MART</h1>
+<p>Your Trusted Mobile Store</p>
+</header>
+<main>
+<h2>Our Products</h2>
+<p id="status">Products loading...</p>
+<div class="products" id="products"></div>
+</main>
+<footer>© Galaxy Mobile Mart</footer>
+
+<script>
+const db = window.supabase.createClient(
+'https://hcqullutulkcztegyqsb.supabase.co',
+'sb_publishable_jvr-UMg0nCQaN90o7cPbNQ_x9XJZCOX'
+);
+
+async function loadProducts(){
+const status=document.getElementById('status');
+const area=document.getElementById('products');
+
+const {data,error}=await db
+.from('galaxy_products')
+.select('id,product_name,brand,price,stock,image_url')
+.order('created_at',{ascending:false});
+
+if(error){
+status.textContent='Products load nahi ho rahe. Please try again.';
+return;
+}
+
+if(!data || data.length===0){
+status.textContent='Abhi koi product available nahi hai.';
+return;
+}
+
+status.textContent=data.length+' Products Available';
+
+area.innerHTML=data.map(p=>`
+<div class="card">
+${p.image_url ? `<img src="${safe(p.image_url)}" alt="">` : ''}
+<h3>${safe(p.product_name)}</h3>
+<div class="brand">${safe(p.brand || '')}</div>
+<div class="price">₹${Number(p.price).toLocaleString('en-IN')}</div>
+<div class="stock">${Number(p.stock)>0?'In Stock':'Out of Stock'}</div>
+</div>
+`).join('');
+}
+
+function safe(value){
+return String(value ?? '').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+loadProducts();
+</script>
+</body>
+</html>
