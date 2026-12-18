@@ -1,7 +1,11 @@
+
 {
-  "name": "GALAXY MOBIL & ACCESSORIES",
-  "short_name": "GALAXY MOBIL",
-  "start_url": "./index.html",
+  "id": "./customer.html",
+  "name": "GALAXY MOBILE MART",
+  "short_name": "GALAXY",
+  "description": "Galaxy Mobile Mart Morbi - Mobile Phones and Accessories Store",
+  "start_url": "./customer.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6fb",
   "theme_color": "#101a32",
