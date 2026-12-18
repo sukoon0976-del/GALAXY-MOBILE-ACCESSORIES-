@@ -1,289 +1,426 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GALAXY MOBILE MART</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Galaxy Mobile Mart</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f7f7fa;color:#222;padding-bottom:65px}
-header{background:#172d5c;color:white;padding:17px;font-size:22px;font-weight:bold}
-header small{display:block;font-size:11px;letter-spacing:2px}
-.search{padding:12px;display:flex;gap:8px}
-input,textarea,select{padding:12px;border:1px solid #ddd;border-radius:8px;width:100%;font-size:15px}
-button{background:#a32c80;color:white;border:0;border-radius:8px;padding:11px;font-weight:bold}
+body{margin:0;background:#f7f7f9;color:#242424;font-family:Arial,sans-serif;padding-bottom:72px}
+button{border:0;border-radius:8px;padding:11px 14px;background:#a92c80;color:white;font-weight:bold;cursor:pointer}
+input,textarea,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:15px;margin:6px 0;background:white}
+header{background:white;padding:13px 14px;position:sticky;top:0;z-index:5;box-shadow:0 1px 5px #ddd}
+.brand{font-size:21px;font-weight:bold;color:#172d5c}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#a92c80;margin-top:3px}
+.search{display:flex;gap:7px;margin-top:11px}
+.search input{margin:0}
+.search button{white-space:nowrap}
 .wrap{padding:12px}
-.banner{background:linear-gradient(110deg,#172d5c,#a32c80);color:white;padding:20px;border-radius:12px}
-.cats{display:flex;gap:8px;overflow:auto;margin:12px 0}
-.cats button{white-space:nowrap}
+.banner{background:linear-gradient(110deg,#172d5c,#a92c80);color:white;border-radius:13px;padding:20px;margin-bottom:15px}
+.banner h2{margin:0 0 8px}
+.banner p{margin:0 0 12px;font-size:13px}
+.banner button{background:white;color:#a92c80}
+.section-title{font-size:18px;margin:18px 0 10px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cat{background:white;border:1px solid #eee;border-radius:10px;padding:11px 4px;text-align:center;font-size:11px;color:#333;min-height:72px}
+.cat span{display:block;font-size:23px;margin-bottom:5px}
+.cat.active{border:2px solid #a92c80;color:#a92c80;background:#fff7fc}
+.subcats{display:flex;gap:7px;overflow:auto;padding:5px 0}
+.subcats button{white-space:nowrap;background:#f2e5ef;color:#8c236b}
+.subcats button.active{background:#a92c80;color:white}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:white;border:1px solid #ddd;border-radius:10px;overflow:hidden}
-.pic{height:140px;display:grid;place-items:center}
-.pic img{width:100%;height:100%;object-fit:contain}
+.card{background:white;border:1px solid #eee;border-radius:11px;overflow:hidden;position:relative}
+.photo{height:155px;background:#fff;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.photo img{width:100%;height:100%;object-fit:contain}
+.noimg{font-size:48px}
 .info{padding:10px}
-.price{font-size:18px;font-weight:bold;margin:8px 0}
+.pname{font-size:13px;line-height:1.4;height:36px;overflow:hidden;font-weight:bold}
+.price{font-size:18px;font-weight:bold;margin:7px 0;color:#222}
+.muted{font-size:11px;color:#777}
+.actions{display:flex;gap:5px}
+.actions button{flex:1;padding:9px 4px;font-size:11px}
+.buy{background:#172d5c}
+.heart{position:absolute;top:7px;right:7px;background:white;color:#a92c80;border-radius:50%;padding:7px;font-size:17px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px 2px;box-shadow:0 -1px 6px #ddd;z-index:8}
+nav button{background:white;color:#444;font-size:11px;padding:5px}
+nav span{display:block;font-size:19px;margin-bottom:2px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:flex-end}
+.panel{background:#fff;border-radius:18px 18px 0 0;width:100%;max-height:94vh;overflow:auto;padding:16px}
+.close{float:right;background:#eee;color:#333}
+.detail-photo{height:300px;background:white;display:grid;place-items:center;overflow:hidden}
+.detail-photo img{width:100%;height:100%;object-fit:contain;touch-action:pan-y}
+.gallery{display:flex;gap:7px;overflow:auto;margin:8px 0}
+.gallery img{width:58px;height:58px;object-fit:contain;border:1px solid #ddd;border-radius:7px}
+.zoom{display:none;position:fixed;inset:0;background:#111;z-index:40;align-items:center;justify-content:center;overflow:hidden}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain;touch-action:none;transform-origin:center}
+.zoom button{position:absolute;top:15px;right:15px;background:#fff;color:#222;z-index:2}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qty button{padding:5px 11px}
+.line{border-bottom:1px solid #eee;padding:12px 0}
 .full{width:100%;margin-top:8px}
-.muted{font-size:12px;color:#777}
-nav{position:fixed;bottom:0;background:white;width:100%;display:flex;justify-content:space-around;padding:8px}
-nav button{background:white;color:#222}
-.modal{display:none;position:fixed;inset:0;background:#0008;align-items:flex-end}
-.panel{background:white;border-radius:18px 18px 0 0;padding:18px;width:100%;max-height:90vh;overflow:auto}
-.panel input,.panel textarea,.panel select{margin:6px 0}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+.empty{text-align:center;background:white;padding:25px;border-radius:10px;color:#777}
+@media(min-width:650px){.wrap{max-width:1100px;margin:auto}.grid{grid-template-columns:repeat(4,1fr)}.cats{grid-template-columns:repeat(8,1fr)}.photo{height:190px}.modal{align-items:center;justify-content:center}.panel{max-width:600px;border-radius:16px}}
 </style>
 </head>
 <body>
 
-<header>✦ GALAXY MOBILE MART
-<small>MOBILE • ACCESSORIES • REPAIRING</small>
+<header>
+ <div class="brand">✦ GALAXY MOBILE MART
+  <small>MOBILE • ELECTRONICS • FASHION</small>
+ </div>
+ <div class="search">
+  <input id="search" placeholder="Search products..." oninput="draw()">
+  <button onclick="cartView()">🛒 <b id="count">0</b></button>
+ </div>
 </header>
 
-<div class="search">
-<input id="search" placeholder="Search mobile or product..." oninput="draw()">
-<button onclick="cartView()">🛒 <span id="count">0</span></button>
-</div>
-
 <div class="wrap">
-<p>📍 Delivering to Morbi - 363641</p>
+ <p class="muted">📍 Delivering to Morbi - 363641</p>
 
-<div class="banner">
-<h2>GALAXY MEGA SALE</h2>
-<p>Mobiles & Accessories at great prices!</p>
-<button onclick="setCat('All')">Shop Now</button>
-</div>
+ <div class="banner">
+  <h2>GALAXY MEGA SALE</h2>
+  <p>Shop mobiles, parts and more at Galaxy Mobile Mart.</p>
+  <button onclick="setCat('All Products')">SHOP NOW →</button>
+ </div>
 
-<h3>Shop by Category</h3>
-<div class="cats" id="cats"></div>
+ <h3 class="section-title">Shop by Category</h3>
+ <div class="cats" id="cats"></div>
+ <div id="subcatArea"></div>
 
-<h3 id="heading">All Products</h3>
-<p id="status">Loading products...</p>
-<div class="grid" id="products"></div>
+ <div class="row">
+  <h3 class="section-title" id="heading">All Products</h3>
+  <span class="muted" id="resultCount"></span>
+ </div>
+ <p class="muted" id="status">Loading products...</p>
+ <div class="grid" id="products"></div>
 
-<p class="muted">Morbi, Gujarat | All India Delivery</p>
-<p class="muted">WhatsApp: 9725915958</p>
+ <p class="muted" style="text-align:center;margin-top:25px">
+  Morbi, Gujarat | All India Delivery<br>
+  WhatsApp: 9725915958
+ </p>
 </div>
 
 <nav>
-<button onclick="setCat('All')">⌂ Home</button>
-<button onclick="cartView()">🛒 Cart</button>
-<button onclick="ordersView()">▣ Orders</button>
+ <button onclick="setCat('All Products')"><span>⌂</span>Home</button>
+ <button onclick="cartView()"><span>🛒</span>Cart</button>
+ <button onclick="wishlistView()"><span>♡</span>Wishlist</button>
+ <button onclick="ordersView()"><span>▣</span>Orders</button>
 </nav>
 
 <div class="modal" id="modal" onclick="if(event.target===this)hide()">
-<div class="panel">
-<button onclick="hide()">✕ Close</button>
-<div id="content"></div>
+ <div class="panel">
+  <button class="close" onclick="hide()">✕</button>
+  <div id="content"></div>
+ </div>
 </div>
+
+<div class="zoom" id="zoom" onclick="if(event.target===this)closeZoom()">
+ <button onclick="closeZoom()">✕ Close</button>
+ <img id="zoomImg" alt="Product zoom">
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script>
-const db=supabase.createClient(
- GALAXY_SUPABASE_URL,
- GALAXY_SUPABASE_KEY
-);
-
+const db=supabase.createClient(GALAXY_SUPABASE_URL,GALAXY_SUPABASE_KEY);
 const WA='919725915958';
 const UPI='9725915958@ybl';
 
 const categories=[
-'All','New Phone','Second Hand','Old Phone',
-'Refurbished Phone','Accessories','Display',
-'Motherboard','Body','Back Panel','CC Board',
-'Speaker','Battery','Mobile Repairing'
+ {name:'New Phone',icon:'📱'},
+ {name:'Old Phone',icon:'📲'},
+ {name:'Refurbished Phone',icon:'♻️'},
+ {name:'Phone Parts',icon:'🔧'},
+ {name:'Electronic',icon:'⚡'},
+ {name:'Beauty',icon:'💄'},
+ {name:'Fashion',icon:'👗'},
+ {name:'All Products',icon:'🛍️'}
 ];
+const parts=['All Parts','Speaker','CC Board','Motherboard','Display Combo'];
 
 let products=[];
 let cart={};
-let cat='All';
+let wishlist=[];
+let cat='All Products';
+let partCat='All Parts';
+let checkoutItems=null;
 
-try{
- cart=JSON.parse(localStorage.getItem('gm_cart')||'{}');
-}catch(e){cart={}}
+try{cart=JSON.parse(localStorage.getItem('gm_cart')||'{}')}catch(e){cart={}}
+try{wishlist=JSON.parse(localStorage.getItem('gm_wishlist')||'[]')}catch(e){wishlist=[]}
 
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const idOf=p=>String(p.id);
 
 function show(html){
  document.getElementById('content').innerHTML=html;
  document.getElementById('modal').style.display='flex';
 }
+function hide(){document.getElementById('modal').style.display='none'}
+function saveCart(){localStorage.setItem('gm_cart',JSON.stringify(cart));draw()}
+function setCat(c){cat=c;partCat='All Parts';draw();window.scrollTo({top:0,behavior:'smooth'})}
 
-function hide(){
- document.getElementById('modal').style.display='none';
+function isPart(p){
+ const c=String(p.category||'').toLowerCase();
+ return ['phone parts','speaker','cc board','motherboard','display combo','display','body','back panel','battery'].includes(c);
 }
-
-function setCat(c){
- cat=c;
- draw();
+function categoryMatch(p){
+ if(cat==='All Products')return true;
+ if(cat==='Phone Parts'){
+  return isPart(p);
+ }
+ return String(p.category||'').toLowerCase()===cat.toLowerCase();
 }
 
 function draw(){
- document.getElementById('cats').innerHTML=
- categories.map(c=>
- `<button onclick="setCat('${c}')">${c==='All'?'All Products':c}</button>`
+ document.getElementById('cats').innerHTML=categories.map(c=>
+ `<button class="cat ${cat===c.name?'active':''}" onclick="setCat('${c.name}')"><span>${c.icon}</span>${c.name}</button>`
  ).join('');
 
- let q=document.getElementById('search').value.toLowerCase();
+ const sub=document.getElementById('subcatArea');
+ if(cat==='Phone Parts'){
+  sub.innerHTML='<div class="subcats">'+parts.map(p=>
+   `<button class="${partCat===p?'active':''}" onclick="setPart('${p}')">${p}</button>`
+  ).join('')+'</div>';
+ }else sub.innerHTML='';
 
- let list=products.filter(p=>
- (cat==='All'||p.category===cat)&&
- (p.name+' '+(p.description||'')).toLowerCase().includes(q)
- );
+ const q=document.getElementById('search').value.toLowerCase().trim();
+ let list=products.filter(p=>{
+  const text=(p.name+' '+(p.description||'')+' '+(p.category||'')).toLowerCase();
+  const subOK=cat!=='Phone Parts'||partCat==='All Parts'||String(p.category||'').toLowerCase()===partCat.toLowerCase();
+  return categoryMatch(p)&&subOK&&text.includes(q);
+ });
+ document.getElementById('heading').textContent=cat==='Phone Parts'&&partCat!=='All Parts'?partCat:cat;
+ document.getElementById('resultCount').textContent=list.length+' products';
+ document.getElementById('products').innerHTML=list.map(p=>{
+  const img=imagesOf(p)[0];
+  return `<div class="card">
+   <button class="heart" onclick="toggleWish('${idOf(p)}')">${wishlist.includes(idOf(p))?'♥':'♡'}</button>
+   <div class="photo" onclick="details('${idOf(p)}')">
+    ${img?`<img src="${esc(img)}" loading="lazy" alt="${esc(p.name)}">`:'<div class="noimg">📦</div>'}
+   </div>
+   <div class="info">
+    <div class="pname">${esc(p.name)}</div>
+    <div class="muted">${esc(p.category||'Product')}</div>
+    <div class="price">${money(p.price)}</div>
+    <div class="actions">
+     <button onclick="add('${idOf(p)}')">Add Cart</button>
+     <button class="buy" onclick="buyNow('${idOf(p)}')">Buy Now</button>
+    </div>
+   </div>
+  </div>`;
+ }).join('')||'<div class="empty">No products found in this category.</div>';
+ document.getElementById('count').textContent=Object.values(cart).reduce((a,b)=>a+Number(b),0);
+}
+function setPart(p){partCat=p;draw()}
 
- document.getElementById('heading').textContent=cat;
-
- document.getElementById('products').innerHTML=
- list.map(p=>`
- <div class="card">
- <div class="pic">
- ${p.image_url?
- `<img src="${p.image_url}" alt="">`:'📱'}
- </div>
- <div class="info">
- <b>${p.name}</b>
- <p class="muted">${p.category}</p>
- <div class="price">${money(p.price)}</div>
- <button class="full" onclick="add('${p.id}')">Add to Cart</button>
- </div>
- </div>
- `).join('')||'<p>No products available.</p>';
-
- document.getElementById('count').textContent=
- Object.values(cart).reduce((a,b)=>a+b,0);
+function imagesOf(p){
+ let v=p.image_url||p.images||p.image||'';
+ if(Array.isArray(v))return v.filter(Boolean);
+ if(typeof v==='string'){
+  try{let a=JSON.parse(v);if(Array.isArray(a))return a.filter(Boolean)}catch(e){}
+  return v.split(',').map(x=>x.trim()).filter(Boolean);
+ }
+ return [];
 }
 
 async function loadProducts(){
- const {data,error}=await db.from('products')
- .select('*').eq('active',true)
- .order('created_at',{ascending:false});
-
+ const {data,error}=await db.from('products').select('*').eq('active',true).order('created_at',{ascending:false});
  if(error){
- document.getElementById('status').textContent=
- 'Products load nahi hue: '+error.message;
- return;
+  document.getElementById('status').textContent='Products load nahi hue: '+error.message;
+  document.getElementById('products').innerHTML='<div class="empty">Products load nahi ho paaye.</div>';
+  return;
  }
-
  products=data||[];
- document.getElementById('status').textContent=
- products.length?'':'Abhi koi product nahi hai.';
+ document.getElementById('status').textContent=products.length?'':'Abhi koi product nahi hai.';
  draw();
 }
 
 function add(id){
  cart[id]=(cart[id]||0)+1;
- localStorage.setItem('gm_cart',JSON.stringify(cart));
+ saveCart();
+ alert('Product cart mein add ho gaya!');
+}
+function toggleWish(id){
+ if(wishlist.includes(id))wishlist=wishlist.filter(x=>x!==id);
+ else wishlist.push(id);
+ localStorage.setItem('gm_wishlist',JSON.stringify(wishlist));
  draw();
 }
+function wishlistView(){
+ const list=wishlist.map(id=>products.find(p=>idOf(p)===id)).filter(Boolean);
+ show('<h2>♡ My Wishlist</h2>'+
+ (list.length?list.map(p=>`<div class="line row"><div><b>${esc(p.name)}</b><br>${money(p.price)}</div><button onclick="add('${idOf(p)}')">Add Cart</button></div>`).join(''):'<div class="empty">Wishlist is empty.</div>'));
+}
 
+function details(id){
+ const p=products.find(x=>idOf(x)===id);if(!p)return;
+ const imgs=imagesOf(p);
+ const first=imgs[0];
+ show(`<h2>${esc(p.name)}</h2>
+  <div class="detail-photo" onclick="${first?`openZoom('${encodeURIComponent(first)}')`:''}">
+   ${first?`<img id="detailMain" src="${esc(first)}" alt="">`:'<div class="noimg">📦</div>'}
+  </div>
+  <p class="muted">Tap image to zoom</p>
+  <div class="gallery">${imgs.map((im,i)=>`<img src="${esc(im)}" onclick="changeDetailImage('${encodeURIComponent(im)}')" alt="Photo ${i+1}">`).join('')}</div>
+  <h2>${money(p.price)}</h2>
+  <p><b>Category:</b> ${esc(p.category||'Product')}</p>
+  <p>${esc(p.description||'Product details available from Galaxy Mobile Mart.')}</p>
+  <button class="full" onclick="add('${id}')">🛒 Add to Cart</button>
+  <button class="full buy" onclick="buyNow('${id}')">Buy Now</button>`);
+}
+function changeDetailImage(url){
+ const el=document.getElementById('detailMain');
+ if(el)el.src=decodeURIComponent(url);
+}
+function openZoom(url){
+ const el=document.getElementById('zoomImg');
+ el.src=decodeURIComponent(url);el.style.transform='scale(1)';
+ document.getElementById('zoom').style.display='flex';
+}
+function closeZoom(){document.getElementById('zoom').style.display='none'}
+
+let zoomScale=1,startDist=0,startScale=1,lastTap=0;
+const zi=document.getElementById('zoomImg');
+zi.addEventListener('touchstart',e=>{
+ if(e.touches.length===2){
+  startDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  startScale=zoomScale;
+ }
+},{passive:true});
+zi.addEventListener('touchmove',e=>{
+ if(e.touches.length===2&&startDist){
+  const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  zoomScale=Math.max(1,Math.min(4,startScale*d/startDist));
+  zi.style.transform=`scale(${zoomScale})`;
+ }
+},{passive:true});
+zi.addEventListener('touchend',e=>{
+ if(e.changedTouches.length===1){
+  const now=Date.now();
+  if(now-lastTap<300){
+   zoomScale=zoomScale>1?1:2;
+   zi.style.transform=`scale(${zoomScale})`;
+  }
+  lastTap=now;
+ }
+ startDist=0;
+});
+zi.addEventListener('wheel',e=>{
+ e.preventDefault();zoomScale=Math.max(1,Math.min(4,zoomScale+(e.deltaY<0?.2:-.2)));
+ zi.style.transform=`scale(${zoomScale})`;
+},{passive:false});
+
+function cartRows(source=cart){
+ return Object.entries(source).map(([id,qty])=>({p:products.find(x=>idOf(x)===id),qty:Number(qty)})).filter(x=>x.p&&x.qty>0);
+}
 function cartView(){
- let rows=Object.entries(cart).map(([id,qty])=>({
- p:products.find(x=>String(x.id)===id),qty
- })).filter(x=>x.p);
-
- let total=rows.reduce((s,x)=>s+x.p.price*x.qty,0);
-
- show('<h2>My Shopping Cart</h2>'+
- (rows.length?rows.map(x=>`
- <p>${x.p.name} × ${x.qty}
- <button onclick="changeQty('${x.p.id}',-1)">−</button>
- <button onclick="changeQty('${x.p.id}',1)">+</button>
- ${money(x.p.price*x.qty)}</p>
- `).join('')+
- `<h3>Total: ${money(total)}</h3>
- <button class="full" onclick="checkout()">Proceed to Checkout</button>`
- :'<p>Your cart is empty.</p>'));
+ checkoutItems=null;
+ const rows=cartRows();
+ const total=rows.reduce((s,x)=>s+Number(x.p.price)*x.qty,0);
+ show('<h2>🛒 My Shopping Cart</h2>'+
+ (rows.length?rows.map(x=>`<div class="line row">
+  <div style="flex:1"><b>${esc(x.p.name)}</b><br>${money(x.p.price)} × ${x.qty}</div>
+  <div class="qty"><button onclick="changeQty('${idOf(x.p)}',-1)">−</button> ${x.qty} <button onclick="changeQty('${idOf(x.p)}',1)">+</button></div>
+  <b>${money(x.p.price*x.qty)}</b>
+ </div>`).join('')+
+ `<h2>Total: ${money(total)}</h2><button class="full buy" onclick="checkout()">Proceed to Checkout</button>`
+ :'<div class="empty">Your cart is empty.</div>'));
 }
-
 function changeQty(id,n){
- cart[id]=(cart[id]||0)+n;
- if(cart[id]<=0)delete cart[id];
- localStorage.setItem('gm_cart',JSON.stringify(cart));
- cartView();draw();
+ cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];
+ localStorage.setItem('gm_cart',JSON.stringify(cart));cartView();draw();
 }
-
+function buyNow(id){
+ checkoutItems={[id]:1};
+ checkout();
+}
 function checkout(){
- show(`
- <h2>Checkout</h2>
- <input id="name" placeholder="Customer Name">
- <input id="phone" placeholder="10 digit Mobile Number">
- <textarea id="address" placeholder="Full Delivery Address"></textarea>
- <select id="payment">
- <option>Cash on Delivery</option>
- <option>UPI</option>
- <option>WhatsApp Order</option>
- <option>Net Banking</option>
- </select>
- <button class="full" onclick="placeOrder()">Place Order</button>
- `);
+ const rows=checkoutItems?cartRows(checkoutItems):cartRows();
+ if(!rows.length){alert('Cart is empty');return}
+ const total=rows.reduce((s,x)=>s+Number(x.p.price)*x.qty,0);
+ show(`<h2>Checkout</h2>
+  <p>Items: ${rows.length} | Total: <b>${money(total)}</b></p>
+  <input id="name" placeholder="Customer Name">
+  <input id="phone" inputmode="numeric" maxlength="10" placeholder="10 digit Mobile Number">
+  <textarea id="address" placeholder="Full Delivery Address"></textarea>
+  <select id="payment">
+   <option value="Cash on Delivery">Cash on Delivery</option>
+   <option value="UPI">UPI</option>
+   <option value="WhatsApp Order">WhatsApp Order</option>
+  </select>
+  <button class="full buy" onclick="placeOrder()">Place Order</button>
+  <p class="muted">UPI payment will open your UPI app after the order is submitted.</p>`);
 }
 
 async function placeOrder(){
- let name=document.getElementById('name').value.trim();
- let phone=document.getElementById('phone').value.trim();
- let address=document.getElementById('address').value.trim();
- let payment=document.getElementById('payment').value;
-
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const address=document.getElementById('address').value.trim();
+ const payment=document.getElementById('payment').value;
  if(!name||!address||!/^[6-9][0-9]{9}$/.test(phone)){
- alert('Sahi details bharein');
- return;
+  alert('Name, valid mobile number and address bharein');return;
  }
-
- let items=Object.entries(cart).map(([id,qty])=>{
- let p=products.find(x=>String(x.id)===id);
- return p?{
- product_id:p.id,
- name:p.name,
- price:Number(p.price),
- quantity:qty
- }:null;
- }).filter(Boolean);
-
- if(!items.length)return;
-
- let total=items.reduce((s,x)=>s+x.price*x.quantity,0);
-
+ const source=checkoutItems||cart;
+ const rows=cartRows(source);
+ if(!rows.length){alert('Cart is empty');return}
+ const items=rows.map(x=>({product_id:x.p.id,name:x.p.name,price:Number(x.p.price),quantity:x.qty}));
+ const total=items.reduce((s,x)=>s+x.price*x.quantity,0);
  const {data,error}=await db.from('orders').insert([{
- customer_name:name,
- phone:phone,
- address:address,
- payment_method:payment,
- items:items,
- total:total,
- status:'New'
+  customer_name:name,phone,address,payment_method:payment,
+  items,total,status:'New'
  }]).select('id').single();
+ if(error){alert('Order save nahi hua: '+error.message);return}
 
- if(error){
- alert('Order save nahi hua: '+error.message);
- return;
- }
-
- let message=
- `GALAXY MOBILE MART Order #${data.id}
+ const msg=`GALAXY MOBILE MART Order #${data.id}
 Name: ${name}
 Phone: ${phone}
 Address: ${address}
 Payment: ${payment}
-Total: ${money(total)}`;
+Total: ${money(total)}
+Items:
+${items.map(x=>x.name+' x '+x.quantity).join('\n')}`;
 
- cart={};
- localStorage.removeItem('gm_cart');
-
- if(payment==='UPI'){
- window.location.href=
- `upi://pay?pa=${encodeURIComponent(UPI)}&pn=GALAXY%20MOBILE%20MART&am=${total.toFixed(2)}&cu=INR`;
+ if(checkoutItems){
+  checkoutItems=null;
+ }else{
+  cart={};localStorage.removeItem('gm_cart');
  }
-
- setTimeout(()=>{
- window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(message),'_blank');
- },700);
-
- show('<h2>Order Submitted!</h2><p>Order ID: '+data.id+'</p>');
  draw();
+ show(`<h2>🎉 Order Submitted!</h2>
+  <p>Your Order ID: <b>${esc(data.id)}</b></p>
+  <p>Thank you for shopping with Galaxy Mobile Mart.</p>
+  <button class="full" onclick="window.open('https://wa.me/${WA}?text='+encodeURIComponent(${JSON.stringify(msg)}),'_blank')">Send Order on WhatsApp</button>
+  <button class="full buy" onclick="hide();ordersView()">View My Orders</button>`);
+ if(payment==='UPI'){
+  setTimeout(()=>{window.location.href=`upi://pay?pa=${encodeURIComponent(UPI)}&pn=GALAXY%20MOBILE%20MART&am=${total.toFixed(2)}&cu=INR`},800);
+ }
 }
 
 function ordersView(){
- show('<h2>My Orders</h2><p>Order history setup will be added next.</p>');
+ show(`<h2>▣ My Orders</h2>
+  <p>Enter the mobile number used while ordering.</p>
+  <input id="orderPhone" inputmode="numeric" maxlength="10" placeholder="10 digit Mobile Number">
+  <button class="full" onclick="findOrders()">Find My Orders</button>
+  <div id="orderResults"></div>`);
+}
+async function findOrders(){
+ const phone=document.getElementById('orderPhone').value.trim();
+ if(!/^[6-9][0-9]{9}$/.test(phone)){alert('Valid mobile number enter karein');return}
+ const el=document.getElementById('orderResults');
+ el.innerHTML='Loading orders...';
+ const {data,error}=await db.from('orders').select('*').eq('phone',phone).order('created_at',{ascending:false});
+ if(error){el.innerHTML='Orders load nahi hue: '+esc(error.message);return}
+ if(!data||!data.length){el.innerHTML='<div class="empty">No orders found.</div>';return}
+ el.innerHTML=data.map(o=>`<div class="line">
+  <b>Order #${esc(o.id)}</b>
+  <p class="muted">${esc(o.created_at||'')}</p>
+  <p>Total: <b>${money(o.total)}</b></p>
+  <p>Status: <b>${esc(o.status||'New')}</b></p>
+  <p class="muted">${Array.isArray(o.items)?o.items.map(x=>esc(x.name)+' × '+esc(x.quantity)).join(', '):''}</p>
+ </div>`).join('');
 }
 
 loadProducts();
