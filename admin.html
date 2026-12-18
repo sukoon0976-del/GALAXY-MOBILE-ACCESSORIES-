@@ -1,117 +1,149 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galaxy Mobile Mart Admin</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="theme-color" content="#101a32">
+<title>GALAXY MOBILE MART ADMIN</title>
+<link rel="manifest" href="./admin-manifest.webmanifest">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;font-family:Arial;color:#111827}
-header{background:#111827;color:white;padding:22px;text-align:center}
-main{max-width:650px;margin:auto;padding:16px}
-.box{background:white;padding:18px;border-radius:13px;margin:15px 0;box-shadow:0 2px 9px #0001}
+body{margin:0;padding:18px;background:#101a32;color:white;font-family:Arial,sans-serif}
+.container{max-width:600px;margin:auto}
+h2{text-align:center;color:#f5c542}
+.card{background:white;color:#111;padding:18px;border-radius:14px;margin:15px 0}
 input{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{padding:13px 17px;border:0;border-radius:8px;background:#111827;color:white;font-size:15px;margin-top:8px}
-.danger{background:#b91c1c}
-.item{padding:12px 0;border-bottom:1px solid #ddd}
-small{color:#666}
+button{width:100%;padding:13px;border:0;border-radius:8px;background:#e5b52c;color:#111;font-size:16px;font-weight:bold;margin-top:8px}
+.logout{background:#d93636;color:white}
+.product{padding:12px;border-bottom:1px solid #ddd}
+.muted{color:#666;font-size:13px}
+#message{color:#f5c542;text-align:center}
 </style>
 </head>
 <body>
-<header>
+<div class="container">
 <h2>GALAXY MOBILE MART</h2>
-<p>ADMIN PANEL</p>
-</header>
-<main>
-<div class="box" id="loginBox">
+<p style="text-align:center">ADMIN PANEL</p>
+<p id="message"></p>
+
+<div class="card" id="loginBox">
 <h3>Admin Login</h3>
 <input id="email" type="email" placeholder="Admin Email">
 <input id="password" type="password" placeholder="Password">
 <button onclick="login()">LOGIN</button>
-<p id="loginMsg"></p>
 </div>
 
-<div id="panel" style="display:none">
-<div class="box">
-<h3>Add New Product</h3>
-<input id="name" placeholder="Product Name">
+<div id="adminBox" style="display:none">
+<div class="card">
+<h3>नया प्रोडक्ट जोड़ें</h3>
+<input id="productName" placeholder="Product Name">
 <input id="brand" placeholder="Brand">
 <input id="price" type="number" placeholder="Price">
 <input id="stock" type="number" placeholder="Stock">
-<input id="image" placeholder="Image URL (optional)">
+<input id="imageUrl" placeholder="Image URL (Optional)">
 <button onclick="addProduct()">ADD PRODUCT</button>
-<p id="msg"></p>
 </div>
 
-<div class="box">
-<h3>Products</h3>
+<div class="card">
+<h3>सभी प्रोडक्ट</h3>
+<button onclick="loadProducts()">REFRESH</button>
 <div id="products">Loading...</div>
-<button onclick="logout()" class="danger">LOGOUT</button>
 </div>
-</div>
-</main>
-<script>
-const db=window.supabase.createClient(
-'https://hcqullutulkcztegyqsb.supabase.co',
-'sb_publishable_jvr-UMg0nCQaN90o7cPbNQ_x9XJZCOX'
-);
 
-async function login(){
-let email=document.getElementById('email').value.trim();
-let password=document.getElementById('password').value;
-let {error}=await db.auth.signInWithPassword({email,password});
-if(error){document.getElementById('loginMsg').textContent=error.message;return;}
-showPanel();
+<button class="logout" onclick="logout()">LOGOUT</button>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://hcqullutulkcztegyqsb.supabase.co";
+const SUPABASE_KEY="sb_publishable_jvr-UMg0nCQaN90o7cPbNQ_x9XJZCOX";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+function message(t){
+document.getElementById("message").textContent=t;
 }
 
-function showPanel(){
-document.getElementById('loginBox').style.display='none';
-document.getElementById('panel').style.display='block';
+async function checkLogin(){
+const {data:{session}}=await db.auth.getSession();
+if(session){showAdmin();}
+}
+
+async function login(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+if(!email||!password){message("Email aur password bhariye");return;}
+message("Login ho raha hai...");
+const {error}=await db.auth.signInWithPassword({email,password});
+if(error){message("Login failed: "+error.message);}
+else{message("Login successful");showAdmin();}
+}
+
+function showAdmin(){
+document.getElementById("loginBox").style.display="none";
+document.getElementById("adminBox").style.display="block";
 loadProducts();
 }
 
 async function addProduct(){
-let product={
-product_name:document.getElementById('name').value.trim(),
-brand:document.getElementById('brand').value.trim(),
-price:Number(document.getElementById('price').value),
-stock:Number(document.getElementById('stock').value),
-image_url:document.getElementById('image').value.trim()||null
-};
-if(!product.product_name||!product.price||product.stock<0){
-document.getElementById('msg').textContent='Please fill product name, price and stock.';
-return;
+const product_name=document.getElementById("productName").value.trim();
+const brand=document.getElementById("brand").value.trim();
+const price=Number(document.getElementById("price").value);
+const stock=Number(document.getElementById("stock").value);
+const image_url=document.getElementById("imageUrl").value.trim();
+
+if(!product_name||!brand||price<=0||stock<0){
+message("Product details sahi bhariye");return;
 }
-let {error}=await db.from('galaxy_products').insert(product);
-document.getElementById('msg').textContent=error?error.message:'Product added successfully!';
-if(!error){
-['name','brand','price','stock','image'].forEach(id=>document.getElementById(id).value='');
+
+message("Product add ho raha hai...");
+const {error}=await db.from("galaxy_products").insert([{
+product_name,brand,price,stock,image_url
+}]);
+
+if(error){message("Error: "+error.message);}
+else{
+message("Product successfully add ho gaya!");
+["productName","brand","price","stock","imageUrl"].forEach(id=>{
+document.getElementById(id).value="";
+});
 loadProducts();
 }
 }
 
 async function loadProducts(){
-let area=document.getElementById('products');
-let {data,error}=await db.from('galaxy_products').select('*').order('created_at',{ascending:false});
-if(error){area.textContent=error.message;return;}
-area.innerHTML=data.map(p=>`
-<div class="item">
-<b>${safe(p.product_name)}</b><br>
-<small>${safe(p.brand||'')} | ₹${Number(p.price).toLocaleString('en-IN')} | Stock: ${p.stock}</small>
-</div>`).join('')||'No products yet';
+const box=document.getElementById("products");
+box.textContent="Loading...";
+const {data,error}=await db.from("galaxy_products")
+.select("*").order("created_at",{ascending:false});
+
+if(error){box.textContent="Error: "+error.message;return;}
+if(!data||data.length===0){box.textContent="Abhi koi product nahi hai.";return;}
+
+box.innerHTML="";
+data.forEach(p=>{
+const item=document.createElement("div");
+item.className="product";
+const name=document.createElement("b");
+name.textContent=p.product_name||"Product";
+const details=document.createElement("div");
+details.className="muted";
+details.textContent="Brand: "+(p.brand||"-")+
+" | Price: ₹"+(p.price||0)+" | Stock: "+(p.stock||0);
+item.append(name,details);
+box.appendChild(item);
+});
 }
 
 async function logout(){
 await db.auth.signOut();
-location.reload();
+document.getElementById("adminBox").style.display="none";
+document.getElementById("loginBox").style.display="block";
+message("Logout ho gaya");
 }
 
-function safe(v){
-return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-db.auth.getSession().then(({data})=>{if(data.session)showPanel();});
+checkLogin();
 </script>
 </body>
 </html>
