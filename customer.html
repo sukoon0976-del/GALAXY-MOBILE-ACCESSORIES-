@@ -442,22 +442,30 @@ function checkout(){
  `);
 }
 
+
 function sendOrder(){
  let n=document.getElementById('nm').value.trim();
  let phone=document.getElementById('ph').value.trim();
  let address=document.getElementById('ad').value.trim();
  let paym=document.getElementById('pay').value;
 
- if(!n||!phone||!address){alert('Please fill all details');return}
- if(!/^[6-9]\d{9}$/.test(phone)){alert('Sahi 10 digit mobile number dalein');return}
+ if(!n||!phone||!address){
+   alert('Please fill all details');
+   return;
+ }
+
+ if(!/^[6-9]\d{9}$/.test(phone)){
+   alert('Sahi 10 digit mobile number dalein');
+   return;
+ }
 
  let rows=Object.entries(cart).map(([id,q])=>{
- let p=ps.find(x=>String(x.id)===String(id));
- return p?`${p.n} x ${q} = ${money(p.p*q)}`:'';
+   let p=ps.find(x=>String(x.id)===String(id));
+   return p?`${p.n} x ${q} = ${money(p.p*q)}`:'';
  }).filter(Boolean).join('\n');
 
  let total=Object.entries(cart).reduce((a,[id,q])=>
- a+(ps.find(p=>String(p.id)===String(id))?.p||0)*q,0);
+   a+(ps.find(p=>String(p.id)===String(id))?.p||0)*q,0);
 
  let msg=`New order - GALAXY MOBIL & ACCESSORIES
 Name: ${n}
@@ -467,16 +475,16 @@ Payment: ${paym}
 ${rows}
 Total: ${money(total)}`;
 
- const whatsappUrl='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+ const whatsappUrl='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(msg);
 
  if(paym==='UPI'){
-   // Existing UPI flow is preserved.
-   window.open(`upi://pay?pa=${encodeURIComponent(UPI)}&pn=GALAXY%20MOBIL&am=${total.toFixed(2)}&cu=INR`,'_blank');
-   setTimeout(()=>window.open(whatsappUrl,'_blank'),1000);
- }else{
-   // COD and WhatsApp orders open WhatsApp directly in Android/PWA.
-   window.location.href=whatsappUrl;
+   window.location.href=
+   `upi://pay?pa=${encodeURIComponent(UPI)}&pn=GALAXY%20MOBIL&am=${total.toFixed(2)}&cu=INR`;
+   return;
  }
+
+ window.location.href=whatsappUrl;
+}
 }
 
 async function adminLogin(){
