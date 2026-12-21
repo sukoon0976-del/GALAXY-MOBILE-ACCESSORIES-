@@ -443,6 +443,7 @@ function checkout(){
 }
 
 
+
 function sendOrder(){
  let n=document.getElementById('nm').value.trim();
  let phone=document.getElementById('ph').value.trim();
@@ -475,17 +476,62 @@ Payment: ${paym}
 ${rows}
 Total: ${money(total)}`;
 
- const whatsappUrl='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(msg);
-
  if(paym==='UPI'){
-   window.location.href=
-   `upi://pay?pa=${encodeURIComponent(UPI)}&pn=GALAXY%20MOBIL&am=${total.toFixed(2)}&cu=INR`;
+   const upiUrl='upi://pay?pa='+encodeURIComponent(UPI)
+   +'&pn='+encodeURIComponent('GALAXY MOBIL & ACCESSORIES')
+   +'&am='+total.toFixed(2)
+   +'&cu=INR'
+   +'&tn='+encodeURIComponent('Galaxy Mobile Order');
+
+   localStorage.setItem('galaxy_pending_order',msg);
+   localStorage.setItem('galaxy_pending_upi',upiUrl);
+
+   show(`
+     <h2>💳 UPI Payment</h2>
+     <div class="totalBox">
+       <h2>${money(total)}</h2>
+       UPI ID: ${UPI}
+     </div>
+     <p>Apna UPI payment app chunein aur payment karein.</p>
+     <button class="green" style="width:100%;padding:14px"
+       onclick="openUPIPayment()">
+       Open UPI Payment Apps
+     </button>
+     <p>Payment karne ke baad yahan wapas aayein.</p>
+     <button style="width:100%;padding:14px"
+       onclick="sendWhatsAppOrder()">
+       Payment ke baad WhatsApp par Order Bhejein
+     </button>
+   `);
    return;
  }
 
- window.location.href=whatsappUrl;
+ if(paym==='WhatsApp order'){
+   localStorage.setItem('galaxy_pending_order',msg);
+   sendWhatsAppOrder();
+   return;
+ }
+
+ window.location.href='https://api.whatsapp.com/send?phone='
+   +WA+'&text='+encodeURIComponent(msg);
 }
+
+function openUPIPayment(){
+ let url=localStorage.getItem('galaxy_pending_upi');
+ if(url) window.location.href=url;
 }
+
+function sendWhatsAppOrder(){
+ let msg=localStorage.getItem('galaxy_pending_order');
+
+ if(!msg){
+   alert('Order details nahi mile. Dobara checkout karein.');
+   return;
+ }
+
+ window.location.href='https://api.whatsapp.com/send?phone='
+   +WA+'&text='+encodeURIComponent(msg);
+ }
 
 async function adminLogin(){
  if(isAdmin){adminPanel();return}
